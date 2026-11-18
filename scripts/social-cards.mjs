@@ -40,7 +40,6 @@ const heroesWith = (verdict) =>
     .filter(([, v]) => v.verdict === verdict)
     .map(([k, v]) => ({ ...v, key: k, hero: heroByShort.get(k) }))
     .sort((a, b) => a.hero.name.localeCompare(b.hero.name));
-const segs = (line) => String(line).split(' | ');
 
 // ---------- card bodies ----------
 function heroGrid(verdict, cls) {
@@ -66,15 +65,26 @@ function listRows(rows, cls) {
   };
 }
 
-const topRows = (arr) => arr.map((b) => ({ icon: b.icon, name: b.name, line: b.lines[0] }));
+// Hand-picked: the single most impactful Valve line per entry (index into that entry's lines in highlights.json).
+const TOP_PICK = {
+  broodmother: 1, ringmaster: 1, medusa: 1, beastmaster: 0, drow_ranger: 1, tiny: 0, smoke_of_deceit: 1, harpoon: 0, rattletrap: 0, night_stalker: 0,
+  death_prophet: 1, dragon_knight: 0, obsidian_destroyer: 1, bounty_hunter: 0, heavens_halberd: 0, brewmaster: 0, enigma: 0, skywrath_mage: 1, dawnbreaker: 1, nyx_assassin: 0,
+};
+const topRows = (arr) => arr.map((b) => ({ icon: b.icon, name: b.name, line: b.lines[TOP_PICK[b.ref] ?? 0] }));
 
-// One-line verdict for reworked heroes: the shortest Valve change line that is not a talent swap, else the shortest.
-function reworkLine(line) {
-  const s = segs(line);
-  const plain = s.filter((x) => !/^Talent:/.test(x));
-  const pool = plain.length ? plain : s;
-  return pool.reduce((a, b) => (b.length < a.length ? b : a));
-}
+// Hand-picked line that defines each rework. Valve's wording, trimmed to the clause that matters; numbers untouched.
+const REWORK_LINE = {
+  antimage: 'Talent swap: +10% Mana Break Mana Burned As Damage replaces +200 Mana Void Radius',
+  chaos_knight: 'Fundamental Forging removed. New innate: Ahead, Armageddon',
+  chen: 'Holy Persuasion: Chen may now target himself to teleport all his controlled creeps to himself',
+  elder_titan: 'Momentum: Now fully disabled by Break',
+  juggernaut: 'Removed Swiftslash ability',
+  luna: 'Moon Glaives: Bounces are now full attacks with reduced damage',
+  lycan: 'Apex Predator innate removed. New innate: Pack Hunter',
+  naga_siren: 'Talent swap: -6s Mirror Image Cooldown replaces +1 Mirror Image Illusion',
+  slardar: 'Talent swap: -1.5s Slithereen Crush Cooldown replaces +250 Health',
+  venomancer: 'Plague Ward: Now wards automatically attack the nearest hero in range when spawned',
+};
 
 function crazyCard(items, part, total) {
   return (S) => {
@@ -99,27 +109,21 @@ function tldrCard() {
   };
 }
 
+// One-line "what it does", written from Valve's item text (numbers copied exactly).
 const NEW_ITEMS = [
-  ['Bloodslinger', /^Active:/],
-  ['Caduceus', /^Passive:/],
-  ["Ristul's Devotion", /^Passive:/],
-  ['Sabatons of Mordiggian', /^Toggle:/],
-  ['Skypiercer', /^Active:/],
-  ['Starforge', /^Passive:/],
-  ['Greater Horn of Battle', /^Use:/],
+  ['Bloodslinger', 'Sling Grenade: Enemies in the area take 50 impact damage and are slowed by 30%.'],
+  ['Caduceus', 'Empower Spell: Next Unit Target spell deals 175 bonus damage and slows 40% on an enemy, or heals an ally for 200.'],
+  ["Ristul's Devotion", "Ristul's Aura: Nearby allies get 20% lifesteal, 18% spell lifesteal, 18% bonus damage and 2 armor."],
+  ['Sabatons of Mordiggian', "Mordiggian's Oath: Toggle to drain 45 health per second for +40 damage, +30 Strength and +5 armor."],
+  ['Skypiercer', 'Disarm: Prevents a target from attacking for 3s, with 125% cooldown acceleration near enemy heroes.'],
+  ['Starforge', 'Celestial Flare: After your disables end, enemies burn for 60 damage a second and move 15% slower for 3s.'],
+  ['Greater Horn of Battle', 'Grand Call to Arms: Global cast, no cooldown. Summons mega creeps with a siege unit and flagbearer on every lane.'],
 ];
-function itemBlurb(it, re) {
-  const l = it.lines.find((x) => re.test(x.text)).text;
-  const m = l.match(/^(?:Active|Passive|Toggle|Use):\s*([^.]+)\.\s*(.*)$/);
-  const [, name, rest] = m;
-  const first = rest.split(/(?<=\.)\s/)[0].replace(/\.$/, '');
-  return `${name}: ${first}.`;
-}
 function newItems() {
-  const rows = NEW_ITEMS.map(([n, re]) => {
+  const rows = NEW_ITEMS.map(([n, blurb]) => {
     const it = itemByName.get(n);
     const total = it.lines.map((l) => l.text.match(/Total cost: (\d+g)/)).find(Boolean);
-    return { it, cost: total ? total[1] : 'Tormentor drop', blurb: itemBlurb(it, re) };
+    return { it, cost: total ? total[1] : 'Tormentor drop', blurb };
   });
   return (S) => {
     const cols = S.wide ? 4 : 1;
@@ -193,7 +197,7 @@ const CARDS = [
     slug: 'reworked-heroes',
     title: 'Reworked heroes',
     tag: `${reworks.length} heroes`,
-    body: listRows(reworks.map((v) => ({ icon: v.hero.icon, name: v.hero.name, line: reworkLine(v.line) })), 'rework'),
+    body: listRows(reworks.map((v) => ({ icon: v.hero.icon, name: v.hero.name, line: REWORK_LINE[v.key] })), 'rework'),
   },
   { slug: 'top-10-buffs', title: 'Top 10 buffs', tag: 'Biggest winners', body: listRows(topRows(hl.topBuffs), 'buff') },
   { slug: 'top-10-nerfs', title: 'Top 10 nerfs', tag: 'Biggest losers', body: listRows(topRows(hl.topNerfs), 'nerf') },

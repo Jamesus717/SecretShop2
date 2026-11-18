@@ -229,6 +229,35 @@ CARDS.unshift({
 </div>`,
 });
 
+// 14: brand-new abilities (innates, Aghanim's Scepter/Shard abilities). Found by scanning 7.42.json for "New ability", "New innate",
+// "granted with/by Aghanim's ..." lines. Descriptions are trimmed from Valve's text; numbers copied exactly.
+// Left out on purpose: Leshrac Nihilism, Nature's Prophet Curse of the Oldgrowth and Chen Zealot ("Ability Reworked" on abilities that already existed).
+const NEW_ABILITIES = [
+  ['chaos_knight', 'Ahead, Armageddon', 'INNATE', 'Gains 5 move speed for each second moving, up to 20 + 2 per hero level.'],
+  ['lycan', 'Pack Hunter', 'INNATE', 'Lycan and his units mark enemies on attack, revealing them, and deal 5% bonus damage to marked units.'],
+  ['nyx_assassin', 'Scarab Metabolism', 'INNATE', 'After 3s without damage: bonus movement speed and 0.35% max health and mana regen per second.'],
+  ['beastmaster', 'Summon Ancient Thunderhide', 'SCEPTER', 'Summons a 2200 health ally. Its Slam deals 175 damage and slows by 50%.'],
+  ['lone_druid', 'Summon Lone Druid', 'SCEPTER', 'If he dies near his Spirit Bear, he is stored and can be summoned back with full health and mana.'],
+  ['dazzle', 'Through the Realm', 'SHARD', "Pulls Dazzle's body through the Nothl Realm to his spirit, ending Nothl Projection on collision."],
+  ['undying', 'Zombie Bite', 'SHARD', 'Lunges for 250 bonus damage and heals Undying. Biting a hero turns them into a silenced melee zombie.'],
+];
+function newAbilities() {
+  const rows = NEW_ABILITIES.map(([hk, an, tag, desc]) => {
+    const hero = heroByShort.get(hk);
+    const ab = hero.abilities.find((a) => a.name === an);
+    return { hero, ab, tag, desc };
+  });
+  return (S) => {
+    const cols = S.wide ? 4 : 1;
+    const cells = rows.map(
+      (r) => `<div class="row nab"><div class="thumb">${img(r.hero.icon, r.hero.name, 'ri')}<span class="tn">${esc(r.hero.name)}</span>${S.wide ? `<span class="tag ${r.tag}">${r.tag}</span>` : ''}</div><div class="rbody"><div class="nabhead">${img(r.ab.icon, r.ab.name, 'ai')}<span class="rname">${esc(r.ab.name)}</span>${S.wide ? '' : `<span class="tag ${r.tag}">${r.tag}</span>`}</div><div class="rline">${esc(r.desc)}</div></div></div>`,
+    );
+    const rowsN = S.wide ? 2 : 7;
+    if (S.wide) cells.push(`<div class="row count"><b>${rows.length}</b><span>new abilities</span></div>`);
+    return `<div class="rows nabs" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${rowsN},minmax(0,1fr))">${cells.join('')}</div>`;
+  };
+}
+
 // ---------- page ----------
 const css = (S) => `
 :root{--bg:#0a120d;--bg-raise:#0e1811;--surface:#142019;--surface-2:#1b2a20;--hairline:rgba(255,255,255,.1);--hairline-strong:rgba(255,255,255,.2);
@@ -327,7 +356,26 @@ ${S.wide ? '.row.item{display:grid;grid-template-columns:104px 1fr;grid-template
 .panel .note{font-size:${S.wide ? 31 : 31}px}
 `;
 
+CARDS.push({ n: '14', slug: 'new-abilities', title: 'New abilities in 7.42', safe: true, body: newAbilities() });
+
 const heroCss = (S) => `
+.card.safe{${S.wide ? 'padding:44px 96px 40px' : ''}}
+.nab{padding:0 12px 0 0;gap:16px;overflow:hidden;align-items:stretch;border-left-color:var(--moss)}
+.rows .nab .thumb{width:${S.wide ? 210 : 280}px}
+.nab .rbody{align-self:center;display:flex;flex-direction:column;gap:${S.wide ? 2 : 4}px}
+.ic.ai.fail{display:none}
+${S.wide ? `.row.nab{flex-direction:column;align-items:stretch;gap:8px;padding:0 0 8px}
+.rows .nab .thumb{width:100%;height:112px;align-self:auto}
+.thumb .tag{position:absolute;z-index:2;top:6px;left:6px}
+.thumb .tn{left:10px}
+.nab .rbody{padding:0 12px;align-self:stretch}` : ''}
+.nabhead{display:flex;align-items:center;gap:12px}
+.nabhead .ai{width:${S.wide ? 44 : 52}px;height:${S.wide ? 44 : 52}px;aspect-ratio:1;flex:none}
+.nab .rname{font-size:${S.wide ? 34 : 40}px;line-height:1.02;color:var(--gold-bright)}
+.tag{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing:.08em;line-height:1;padding:3px 10px;border-radius:var(--radius);color:var(--gold-ink);background:var(--gold);white-space:nowrap;flex:none}
+.tag.SHARD{background:#7fc4e8}.tag.SCEPTER{background:#a98ae8}.tag.INNATE{background:var(--moss-text)}
+.rows .nab .rline{font-family:var(--font-display);font-weight:600;font-size:${S.wide ? 29 : 31}px;line-height:1.08;margin:0;color:var(--text);display:block;-webkit-line-clamp:unset}
+
 .card.heroCard{padding:${S.wide ? '56px 150px 52px' : '60px 64px 52px'};border-top-width:8px}
 .hero{display:flex;flex-direction:column;height:100%;gap:${S.wide ? 16 : 28}px;justify-content:space-between}
 .hhead{display:flex;align-items:center;gap:18px}
@@ -346,7 +394,7 @@ const html = (card, S) => `<!doctype html><html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>${css(S)}${heroCss(S)}</style></head><body>
-<div class="card${card.custom ? ' heroCard' : ''}">
+<div class="card${card.custom ? ' heroCard' : ''}${card.safe ? ' safe' : ''}">
  ${card.custom ? card.custom(S) : `<div class="head"><img class="logo" src="${LOGO}" alt=""><span class="brand">SECRETLEAGUE</span>${S.wide ? `<span class="title" style="margin-left:28px">${esc(card.title)}</span>` : ''}<span class="kicker">PATCH 7.42</span></div>
  ${S.wide ? '' : `<div class="title">${esc(card.title)}</div>`}
  <div class="main">${card.body(S)}</div>

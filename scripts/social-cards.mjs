@@ -211,6 +211,24 @@ const CARDS = [
   { slug: 'tormentor-and-roshan', title: 'Tormentor & Roshan', tag: 'Objectives', body: tormentorRoshan() },
 ].map((c, i) => ({ ...c, n: String(i + 1).padStart(2, '0') }));
 
+// 00: announcement / news-post header. 1600x900 is shown 16:9 with object-fit: cover, so everything sits inside a safe area.
+const HOOKS = [
+  ['120 → 200', 'Base hero Health goes from 120 to 200.'],
+  ['5 → 4', 'Neutral item tiers go from 5 to 4.'],
+  ['−1 min', "Roshan's respawn timer drops 1 minute per defeat, down to 5 minutes."],
+];
+CARDS.unshift({
+  n: '00',
+  slug: 'patch-is-here',
+  title: 'Finally the patch is here',
+  custom: (S) => `<div class="hero">
+  <div class="hhead"><img class="logo" src="${LOGO}" alt=""><span class="brand">SECRETLEAGUE</span><span class="kicker big">PATCH 7.42</span></div>
+  <div class="hmain"><div class="headline">${S.wide ? 'FINALLY THE PATCH<br>IS HERE' : 'FINALLY<br>THE PATCH<br>IS HERE'}</div><div class="learn">Learn the patch the smart way</div></div>
+  <div class="hooks">${HOOKS.map(([n, t]) => `<div class="hook"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>
+  <div class="hfoot"><div class="url">${URL_TEXT}</div><div class="sub">Full patch, searchable</div></div>
+</div>`,
+});
+
 // ---------- page ----------
 const css = (S) => `
 :root{--bg:#0a120d;--bg-raise:#0e1811;--surface:#142019;--surface-2:#1b2a20;--hairline:rgba(255,255,255,.1);--hairline-strong:rgba(255,255,255,.2);
@@ -309,15 +327,30 @@ ${S.wide ? '.row.item{display:grid;grid-template-columns:104px 1fr;grid-template
 .panel .note{font-size:${S.wide ? 31 : 31}px}
 `;
 
+const heroCss = (S) => `
+.card.heroCard{padding:${S.wide ? '56px 150px 52px' : '60px 64px 52px'};border-top-width:8px}
+.hero{display:flex;flex-direction:column;height:100%;gap:${S.wide ? 16 : 28}px;justify-content:space-between}
+.hhead{display:flex;align-items:center;gap:18px}
+.hmain{display:flex;flex-direction:column;align-items:flex-start;gap:${S.wide ? 12 : 22}px}
+.kicker.big{margin-left:auto;font-size:${S.wide ? 36 : 46}px;padding:6px 20px}
+.headline{font-family:var(--font-display);font-weight:700;color:var(--text);line-height:.92;letter-spacing:.01em;font-size:${S.wide ? 128 : 168}px}
+.learn{font-family:var(--font-display);font-weight:600;font-size:${S.wide ? 46 : 62}px;color:var(--moss-text);letter-spacing:.03em}
+.hooks{display:grid;gap:${S.wide ? 14 : 12}px;grid-template-columns:${S.wide ? 'repeat(3,1fr)' : '1fr'}}
+.hook{display:flex;${S.wide ? 'flex-direction:column;gap:4px;' : 'align-items:center;gap:26px;'}padding:12px 16px;background:var(--surface);border:1px solid var(--hairline);border-left:6px solid var(--gold);border-radius:var(--radius)}
+.hook b{font-family:var(--font-display);font-weight:700;color:var(--gold-bright);font-size:${S.wide ? 56 : 72}px;line-height:1;${S.wide ? '' : 'width:300px;flex:none;'}}
+.hook span{font-size:28px;line-height:1.2;font-weight:500;color:var(--text-dim)}
+.hfoot{display:flex;${S.wide ? 'align-items:baseline;gap:24px;' : 'flex-direction:column;'}border-top:2px solid var(--hairline-strong);padding-top:12px}
+.hfoot .sub{${S.wide ? 'margin-left:auto;' : ''}}
+`;
 const html = (card, S) => `<!doctype html><html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>${css(S)}</style></head><body>
-<div class="card">
- <div class="head"><img class="logo" src="${LOGO}" alt=""><span class="brand">SECRETLEAGUE</span>${S.wide ? `<span class="title" style="margin-left:28px">${esc(card.title)}</span>` : ''}<span class="kicker">PATCH 7.42</span></div>
+<style>${css(S)}${heroCss(S)}</style></head><body>
+<div class="card${card.custom ? ' heroCard' : ''}">
+ ${card.custom ? card.custom(S) : `<div class="head"><img class="logo" src="${LOGO}" alt=""><span class="brand">SECRETLEAGUE</span>${S.wide ? `<span class="title" style="margin-left:28px">${esc(card.title)}</span>` : ''}<span class="kicker">PATCH 7.42</span></div>
  ${S.wide ? '' : `<div class="title">${esc(card.title)}</div>`}
  <div class="main">${card.body(S)}</div>
- <div class="foot"><div class="url">${URL_TEXT}</div><div class="sub">Full patch, searchable</div></div>
+ <div class="foot"><div class="url">${URL_TEXT}</div><div class="sub">Full patch, searchable</div></div>`}
 </div></body></html>`;
 
 // ---------- run ----------
@@ -358,8 +391,10 @@ for (const card of CARDS) {
     const bad = await page.evaluate(() => {
       const out = [];
       const main = document.querySelector('.main');
-      if (main.scrollHeight > main.clientHeight + 8 || main.scrollWidth > main.clientWidth + 4) out.push(`main overflow ${main.scrollHeight}>${main.clientHeight}`);
+      if (main && (main.scrollHeight > main.clientHeight + 8 || main.scrollWidth > main.clientWidth + 4)) out.push(`main overflow ${main.scrollHeight}>${main.clientHeight}`);
       const c = document.querySelector('.card');
+      const hero = document.querySelector('.hero');
+      if (hero && hero.scrollHeight > hero.clientHeight + 4) out.push('hero overflow');
       if (c.scrollHeight > c.clientHeight + 8) out.push('card overflow');
       for (const el of document.querySelectorAll('.tile,.row,.panel')) {
         if (el.scrollHeight > el.clientHeight + 8 || el.scrollWidth > el.clientWidth + 4) out.push(`clipped: ${(el.textContent || '').slice(0, 40)}`);
@@ -367,7 +402,7 @@ for (const card of CARDS) {
         if (q && q.scrollHeight > q.clientHeight + 8) out.push(`line clamped: ${q.textContent.slice(0, 40)}`);
       }
       const head = document.querySelector('.head');
-      if (head.scrollWidth > head.clientWidth + 4) out.push('header overflow');
+      if (head && head.scrollWidth > head.clientWidth + 4) out.push('header overflow');
       return out;
     });
     const file = path.join(OUT, `${card.n}-${card.slug}-${S.tag}.png`);

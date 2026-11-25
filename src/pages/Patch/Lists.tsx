@@ -1,5 +1,5 @@
 import type { Patch, TopMover } from '../../data/patches';
-import { AdminNote, Glyph, Hl, Icon, LineList, Marker, Rich } from './Lines';
+import { AdminNote, Glyph, Hl, Icon, LayerTag, LineList, Marker, Rich } from './Lines';
 import { viewCreeps, viewItems, viewSections, type CreepView, type ItemView, type SectionView } from './patchSearch';
 import styles from './Patch.module.css';
 
@@ -7,7 +7,7 @@ export function Empty({ what }: { what: string }) {
   return <p className={styles.empty}>No {what} match your search.</p>;
 }
 
-function Sections({ views, q }: { views: SectionView[]; q: string }) {
+export function Sections({ views, q }: { views: SectionView[]; q: string }) {
   return (
     <div className={styles.cards}>
       {views.map(({ section, lines }) => (
@@ -25,7 +25,7 @@ export function General({ patch, q }: { patch: Patch; q: string }) {
   return v.length ? <Sections views={v} q={q} /> : <Empty what="general changes" />;
 }
 
-function ItemCard({ v, q }: { v: ItemView; q: string }) {
+export function ItemCard({ v, q }: { v: ItemView; q: string }) {
   const { item, lines } = v;
   return (
     <article className={styles.card}>
@@ -76,7 +76,7 @@ export function NeutralItems({ patch, q }: { patch: Patch; q: string }) {
   );
 }
 
-function CreepCard({ v, q }: { v: CreepView; q: string }) {
+export function CreepCard({ v, q }: { v: CreepView; q: string }) {
   return (
     <article className={styles.card}>
       <div className={styles.heroHead}>
@@ -128,7 +128,7 @@ function Movers({ list, kind, q }: { list: TopMover[]; kind: 'buff' | 'nerf'; q:
             <ul className={styles.lines}>
               {m.lines.filter((l) => nameHit || plain(l).includes(q)).map((l, j) => (
                 <li key={j} className={styles.line}>
-                  <span className={styles.lineBody}><span><Marker kind={kind} magnitude={2} /><Rich text={l} q={q} /></span></span>
+                  <span className={styles.lineBody}><span>{m.layers?.[m.lines.indexOf(l)] && <LayerTag layer={m.layers[m.lines.indexOf(l)] as string} />}<Marker kind={kind} magnitude={2} /><Rich text={l} q={q} /></span></span>
                 </li>
               ))}
             </ul>

@@ -1,6 +1,7 @@
 import { lazy, type ComponentType } from 'react';
 import HomePage from '../pages/Home/HomePage';
 import { SEASON_PAGES_VISIBLE } from '../config';
+import { PATCH_LATEST_PATH, PATCH_LATEST_SHORT_PATH, PATCH_PATH } from '../data/patches/meta';
 import { ARCHIVE_BASE, SEASON_TARGETS } from '../lib/archive/paths';
 
 const TeamInfoPage = lazy(() => import('../pages/TeamInfo/TeamInfoPage'));
@@ -57,9 +58,10 @@ export const routeTable: RouteDef[] = [
   { path: `${ARCHIVE_BASE}/highlights`, Component: ArchiveHighlightsPage, title: 'Season 1 highlights' },
   { path: '/dota/lazy-league', Component: LazyLeaguePage, title: 'Lazy League' },
   { path: '/dota/lazy-league/rules', Component: LazyLeagueRulesPage, title: 'Lazy League: full rulebook' },
-  // Hardcoded (not LATEST_PATCH): importing the patch loader here would pull its ~450 KB JSON into the main bundle.
-  { path: '/patch', redirect: '/patch/7.42' },
-  { path: '/patch/7.42', Component: PatchPage, title: 'Patch 7.42' },
+  // Versions come from data/patches/meta (constants only): importing the patch loader here would pull its ~450 KB JSON into the main bundle.
+  { path: '/patch', redirect: PATCH_PATH },
+  { path: PATCH_LATEST_SHORT_PATH, redirect: PATCH_LATEST_PATH },
+  { path: PATCH_PATH, Component: PatchPage, title: 'Patch 7.42 + 7.42a' },
   { path: '/deadlock', Component: DeadlockPage, title: 'Deadlock' },
   { path: '/cs2', Component: CS2Page, title: 'CS2' },
   { path: '/minecraft', Component: MinecraftPage, title: 'Minecraft server' },

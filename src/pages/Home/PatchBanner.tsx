@@ -3,8 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 import btn from '../../components/Button/Button.module.css';
 import styles from './PatchBanner.module.css';
 
-export const PATCH_VERSION = '7.42';
-export const PATCH_PATH = `/patch/${PATCH_VERSION}`;
+import { PATCH_BASE, PATCH_LATEST, PATCH_LATEST_PATH, PATCH_PATH } from '../../data/patches/meta';
 
 // Small clip, shown at 160x88 (files are 2x for sharp screens).
 const W = 160;
@@ -15,7 +14,7 @@ export default function PatchBanner() {
   return (
     <section className={styles.banner} aria-labelledby="patch-title">
       <div className={`container ${styles.inner}`}>
-        <p className={styles.kicker}>Patch {PATCH_VERSION} is out</p>
+        <p className={styles.kicker}>Patch {PATCH_LATEST} is out</p>
         <h2 id="patch-title" className={styles.headline}>Finally the patch is here</h2>
         <div className={styles.row}>
           {reduce ? (
@@ -41,7 +40,10 @@ export default function PatchBanner() {
           <p className={styles.sub}>Learn the patch the smart way</p>
         </div>
         <Link to={PATCH_PATH} className={`${btn.btn} ${btn.primary} ${styles.cta}`}>
-          Read the {PATCH_VERSION} patch notes
+          Read the {PATCH_BASE} patch notes
+        </Link>
+        <Link to={PATCH_LATEST_PATH} className={styles.layer}>
+          Just landed: what changed in {PATCH_LATEST}
         </Link>
       </div>
     </section>

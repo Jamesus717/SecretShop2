@@ -1,14 +1,18 @@
 // One-off: bake a Dota 2 patch from Valve's public datafeed into src/data/patches/<ver>.json.
 // Usage: node scripts/patch-fetch.mjs [version=7.42] [--verify]
+//   Follow-up patches work the same way: `node scripts/patch-fetch.mjs 7.42a` writes 7.42a.json (the app
+//   lays it over 7.42, see mergeLayer in helpers.mjs). Text is never rewritten, only normalised by cleanNote.
+//   --feed    also write <ver>.feed.json, Valve's raw notes, so tests can prove the bake is verbatim (small patches only).
 //   --verify  HEAD-checks every hero/item/ability icon on Valve's CDN (slow, ~700 requests).
 // Note text format: plain text, **bold** markers (see src/data/patches/helpers.mjs).
 import { writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { cleanNote, classifyLine } from '../src/data/patches/helpers.mjs';
+import { cleanNote, classifyLine, summarise } from '../src/data/patches/helpers.mjs';
 
 const args = process.argv.slice(2);
 const VERIFY = args.includes('--verify');
+const KEEP_FEED = args.includes('--feed'); // also save Valve's raw patchnotes JSON next to the bake (test fixture)
 const VERSION = args.find((a) => !a.startsWith('--')) ?? '7.42';
 const FEED = 'https://www.dota2.com/datafeed';
 const CDN = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react';
@@ -23,6 +27,7 @@ async function feed(name, q = '') {
 }
 
 const patch = await feed('patchnotes', `version=${VERSION}`);
+if (KEEP_FEED) await writeFile(path.join(OUT, `${VERSION}.feed.json`), JSON.stringify(patch, null, 1) + '\n');
 const heroList = (await feed('herolist')).heroes;
 const abilList = (await feed('abilitylist')).itemabilities; // all abilities AND items, with ids
 const itemList = (await feed('itemlist')).itemabilities;
@@ -53,17 +58,6 @@ function lines(notes = []) {
     out.push(line);
   }
   return out;
-}
-
-function summarise(all) {
-  const s = { buff: 0, nerf: 0, rework: 0, neutral: 0, score: 0 };
-  for (const l of all) {
-    if (l.heading) continue;
-    s[l.kind]++;
-    if (l.kind === 'buff') s.score += l.magnitude;
-    if (l.kind === 'nerf') s.score -= l.magnitude;
-  }
-  return s;
 }
 
 // ---- general

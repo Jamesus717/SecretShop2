@@ -20,7 +20,7 @@ const KINDS: { id: Verdict | 'all'; label: string }[] = [
 ];
 const LIST_CAP = 30;
 
-function HeroDiff({ v, q }: { v: HeroView; q: string }) {
+export function HeroDiff({ v, q }: { v: HeroView; q: string }) {
   const { hero } = v;
   return (
     <div className={styles.diff}>
@@ -47,7 +47,7 @@ function HeroDiff({ v, q }: { v: HeroView; q: string }) {
   );
 }
 
-function HeroHead({ v, verdict, q }: { v: HeroView; verdict: Verdict | undefined; q: string }) {
+export function HeroHead({ v, verdict, q }: { v: HeroView; verdict: Verdict | undefined; q: string }) {
   return (
     <div className={styles.heroHead}>
       <Icon src={v.hero.icon} name={v.hero.name} className={styles.heroIcon} />

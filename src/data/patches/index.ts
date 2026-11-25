@@ -2,6 +2,9 @@
 // (Valve's datafeed) and src/data/patches/<ver>.highlights.json by scripts/patch-highlights.mjs.
 // Import this module from a lazily loaded route: the JSON is ~450 KB.
 import patch742 from './7.42.json';
+import patch742a from './7.42a.json';
+import { mergeLayer } from './helpers.mjs';
+import { PATCH_BASE, PATCH_LATEST } from './meta';
 import highlights742 from './7.42.highlights.json';
 import tldr742 from './7.42.tldr.json';
 
@@ -20,6 +23,8 @@ export interface PatchLine {
   /** Stat icon hint from Valve (agility, movement, armor, ...). */
   stat?: string;
   kind: ChangeKind;
+  /** Follow-up patch this line comes from ('7.42a'); absent for the base patch's own lines. */
+  layer?: string;
   /** 1 small, 2 medium, 3 big. */
   magnitude: 1 | 2 | 3;
 }
@@ -110,6 +115,8 @@ export interface TopMover {
   score: number;
   /** Valve's own lines, ability name prefixed */
   lines: string[];
+  /** parallel to `lines`: the follow-up patch each line came from (null = base patch). Absent when all are base. */
+  layers?: (string | null)[];
 }
 
 export type Verdict = 'buffed' | 'nerfed' | 'reworked' | 'mixed';
@@ -142,16 +149,34 @@ export interface PatchTldr {
   cards: TldrCard[];
 }
 
+/** A small patch released on top of the base (7.42a). `data` is its own changes only, exactly as baked. */
+export interface PatchFollowUp {
+  version: string;
+  timestamp: number;
+  data: PatchData;
+}
+
+/**
+ * The page's patch: base 7.42 with every follow-up laid on top (follow-up lines carry `layer` and come
+ * after the base lines; summaries and highlights cover both). `followUps` keeps each follow-up's own data.
+ */
 export interface Patch extends PatchData {
   highlights: PatchHighlights;
   tldr: PatchTldr;
+  followUps: PatchFollowUp[];
 }
 
-export const LATEST_PATCH = '7.42';
+/** Base version of the patch page (7.42). For the newest follow-up label use PATCH_LATEST from ./meta. */
+export const LATEST_PATCH = PATCH_BASE;
+export { PATCH_LATEST };
+
+const base742 = patch742 as unknown as PatchData;
+const layer742a = patch742a as unknown as PatchData;
 
 const PATCHES: Record<string, Patch> = {
   '7.42': {
-    ...(patch742 as unknown as PatchData),
+    ...mergeLayer(base742, layer742a, '7.42a'),
+    followUps: [{ version: layer742a.version, timestamp: layer742a.timestamp, data: layer742a }],
     highlights: highlights742 as unknown as PatchHighlights,
     tldr: tldr742 as unknown as PatchTldr,
   },

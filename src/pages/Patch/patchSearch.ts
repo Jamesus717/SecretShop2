@@ -1,10 +1,12 @@
 // Pure search + filter helpers for the patch page. No React, no JSON import (types only).
-import type { Patch, PatchAbility, PatchCreep, PatchHero, PatchItem, PatchLine, PatchSection } from '../../data/patches';
+import type { Patch, PatchAbility, PatchCreep, PatchData, PatchHero, PatchItem, PatchLine, PatchSection } from '../../data/patches';
+import { PATCH_LATEST, PATCH_LATEST_TAB } from '../../data/patches/meta';
 
-export type TabId = 'overview' | 'general' | 'heroes' | 'items' | 'neutral-items' | 'neutral-creeps' | 'biggest';
+export type TabId = 'overview' | '742a' | 'general' | 'heroes' | 'items' | 'neutral-items' | 'neutral-creeps' | 'biggest';
 
 export const TABS: { id: TabId; label: string }[] = [
   { id: 'overview', label: 'Overview' },
+  { id: PATCH_LATEST_TAB as TabId, label: `${PATCH_LATEST} changes` },
   { id: 'general', label: 'General' },
   { id: 'heroes', label: 'Heroes' },
   { id: 'items', label: 'Items' },
@@ -80,14 +82,45 @@ export function viewHero(hero: PatchHero, q: string): HeroView | null {
   return { hero, notes, talents, abilities };
 }
 
+/** The newest follow-up's own changes (7.42a on its own), or null when there is none. */
+export function latestLayer(patch: Patch): PatchData | null {
+  return patch.followUps.length ? patch.followUps[patch.followUps.length - 1].data : null;
+}
+
+/** What the 7.42a tab shows for a query: every group, filtered the same way as the main tabs. */
+export interface LayerView {
+  general: SectionView[];
+  items: ItemView[];
+  neutralSections: SectionView[];
+  neutralItems: ItemView[];
+  creepSections: SectionView[];
+  creeps: CreepView[];
+  heroes: HeroView[];
+}
+export function viewLayer(layer: PatchData, q: string): LayerView {
+  return {
+    general: viewSections(layer.general, q),
+    items: viewItems(layer.items, q),
+    neutralSections: viewSections(layer.neutral_items.sections, q),
+    neutralItems: viewItems(layer.neutral_items.items, q),
+    creepSections: viewSections(layer.neutral_creeps.sections, q),
+    creeps: viewCreeps(layer.neutral_creeps.creeps, q),
+    heroes: layer.heroes.map((h) => viewHero(h, q)).filter((v): v is HeroView => !!v),
+  };
+}
+export const layerEntryCount = (v: LayerView): number =>
+  v.general.length + v.items.length + v.neutralSections.length + v.neutralItems.length + v.creepSections.length + v.creeps.length + v.heroes.length;
+
 /** Number of matching entries per tab (how many cards/rows the tab would show). */
 export function tabCounts(patch: Patch, q: string): Record<TabId, number> {
   const h = patch.highlights;
   const crazy = h.crazyChanges.filter((c) => has(c.name, q) || has(c.blurb, q) || has(c.line, q) || has(c.ref, q)).length;
   const movers = (list: typeof h.topBuffs) =>
     list.filter((m) => has(m.name, q) || m.lines.some((l) => has(l, q))).length;
+  const layer = latestLayer(patch);
   return {
     overview: crazy,
+    '742a': layer ? layerEntryCount(viewLayer(layer, q)) : 0,
     general: viewSections(patch.general, q).length,
     heroes: patch.heroes.filter((x) => viewHero(x, q)).length,
     items: viewItems(patch.items, q).length,

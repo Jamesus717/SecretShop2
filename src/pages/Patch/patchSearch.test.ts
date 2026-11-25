@@ -30,3 +30,19 @@ describe('patch search', () => {
     expect(splitMatches('Blink Dagger', 'blink')).toEqual([{ text: 'Blink', hit: true }, { text: ' Dagger', hit: false }]);
   });
 });
+
+describe('patch search covers 7.42a', () => {
+  it('finds a 7.42a-only line on the heroes tab and in the 7.42a tab', () => {
+    const q = normQuery('Thunderhide Base Health');
+    const c = tabCounts(patch, q);
+    expect(c.heroes).toBeGreaterThan(0);
+    expect(c['742a']).toBeGreaterThan(0);
+    const bm = patch.heroes.find((h) => h.shortName === 'beastmaster')!;
+    const v = viewHero(bm, q)!;
+    expect(v.abilities.flatMap((a) => a.lines).some((l) => l.layer === '7.42a')).toBe(true);
+  });
+  it('7.42a tab has one entry per changed hero, item, section and creep; none for an unrelated query', () => {
+    expect(tabCounts(patch, '')['742a']).toBe(39 + 3 + 1 + 1 + 1);
+    expect(tabCounts(patch, 'zzzz')['742a']).toBe(0);
+  });
+});

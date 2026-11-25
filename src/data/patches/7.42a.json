@@ -1,0 +1,1732 @@
+{
+ "version": "7.42a",
+ "name": "7.42a",
+ "timestamp": 1795507200,
+ "general": [
+  {
+   "title": "Global Mechanics",
+   "lines": [
+    {
+     "text": "Vector-targeted abilities that are reflected will now reflect in the opposite direction of the initial cast (Walrus Kick, Nightmare, and Rebound. Dead Shot already did this)",
+     "indent": 1,
+     "kind": "rework",
+     "magnitude": 1
+    },
+    {
+     "text": "Damaging neutral creeps while under the effect of Smoke of Deceit will now make them attempt to flee",
+     "indent": 1,
+     "kind": "rework",
+     "magnitude": 1
+    }
+   ]
+  }
+ ],
+ "heroes": [
+  {
+   "id": 102,
+   "name": "Abaddon",
+   "shortName": "abaddon",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/abaddon.png",
+   "attribute": "universal",
+   "notes": [],
+   "talents": [
+    {
+     "text": "Level 10 Talent Curse of Avernus DPS decreased from +25 to +20",
+     "indent": 1,
+     "kind": "nerf",
+     "magnitude": 2
+    }
+   ],
+   "abilities": [
+    {
+     "id": 1481,
+     "name": "Withering Mist",
+     "shortName": "abaddon_withering_mist",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/abaddon_withering_mist.png",
+     "lines": [
+      {
+       "text": "Max Health Restoration Reduction decreased from 40% + 1% per level to 35% + 1% per level",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    },
+    {
+     "id": 5586,
+     "name": "Aphotic Shield",
+     "shortName": "abaddon_aphotic_shield",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/abaddon_aphotic_shield.png",
+     "lines": [
+      {
+       "text": "Cooldown increased from 12/10/8/6s to 13/11/9/7s",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 3,
+    "rework": 0,
+    "neutral": 0,
+    "score": -4
+   }
+  },
+  {
+   "id": 38,
+   "name": "Beastmaster",
+   "shortName": "beastmaster",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/beastmaster.png",
+   "attribute": "universal",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1894,
+     "name": "Summon Ancient Thunderhide",
+     "shortName": "beastmaster_summon_thunderhide",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/beastmaster_summon_thunderhide.png",
+     "lines": [
+      {
+       "text": "Thunderhide Base Health decreased from 2200 to 2100",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      },
+      {
+       "text": "Thunderhide Base Magic Resistance decreased from 35% to 30%",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      },
+      {
+       "text": "Slam Slow Duration decreased from 4s (3s for heroes) to 2s",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 3
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 3,
+    "rework": 0,
+    "neutral": 0,
+    "score": -5
+   }
+  },
+  {
+   "id": 78,
+   "name": "Brewmaster",
+   "shortName": "brewmaster",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/brewmaster.png",
+   "attribute": "universal",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5400,
+     "name": "Thunder Clap",
+     "shortName": "brewmaster_thunder_clap",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/brewmaster_thunder_clap.png",
+     "lines": [
+      {
+       "text": "Movement Slow rescaled from 15/30/45/60% to 20/30/40/50%",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      },
+      {
+       "text": "Attack Slow rescaled from 15/30/45/60 to 20/30/40/50",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 2,
+    "rework": 0,
+    "neutral": 0,
+    "score": -2
+   }
+  },
+  {
+   "id": 99,
+   "name": "Bristleback",
+   "shortName": "bristleback",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bristleback.png",
+   "attribute": "strength",
+   "notes": [
+    {
+     "text": "Base Intelligence increased from 14 to 15",
+     "indent": 1,
+     "stat": "intelligence",
+     "kind": "buff",
+     "magnitude": 1
+    }
+   ],
+   "talents": [
+    {
+     "text": "Level 25 Talent Bristleback Damage Threshold Reduction increased from 30 to 35",
+     "indent": 1,
+     "kind": "buff",
+     "magnitude": 2
+    }
+   ],
+   "abilities": [],
+   "summary": {
+    "buff": 2,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 3
+   }
+  },
+  {
+   "id": 61,
+   "name": "Broodmother",
+   "shortName": "broodmother",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/broodmother.png",
+   "attribute": "agility",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5279,
+     "name": "Spawn Spiderlings",
+     "shortName": "broodmother_spawn_spiderlings",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/broodmother_spawn_spiderlings.png",
+     "lines": [
+      {
+       "text": "Mana cost increased from 100 to 100/125/150",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 2
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -2
+   }
+  },
+  {
+   "id": 96,
+   "name": "Centaur Warrunner",
+   "shortName": "centaur",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/centaur.png",
+   "attribute": "strength",
+   "notes": [],
+   "talents": [
+    {
+     "text": "Level 10 Talent Health Regen increased from +4 to +4.5",
+     "indent": 1,
+     "kind": "buff",
+     "magnitude": 1
+    },
+    {
+     "text": "Level 20 Talent Stampede Cooldown Reduction increased from 25s to 30s",
+     "indent": 1,
+     "kind": "buff",
+     "magnitude": 2
+    }
+   ],
+   "abilities": [],
+   "summary": {
+    "buff": 2,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 3
+   }
+  },
+  {
+   "id": 81,
+   "name": "Chaos Knight",
+   "shortName": "chaos_knight",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/chaos_knight.png",
+   "attribute": "strength",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1910,
+     "name": "Ahead, Armageddon",
+     "shortName": "chaos_knight_armageddon",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/chaos_knight_armageddon.png",
+     "lines": [
+      {
+       "text": "Now is refreshed on Phantasm cast",
+       "indent": 1,
+       "kind": "rework",
+       "magnitude": 1
+      },
+      {
+       "text": "Now can be used only once per Phantasm cast",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 1,
+    "neutral": 0,
+    "score": -1
+   }
+  },
+  {
+   "id": 50,
+   "name": "Dazzle",
+   "shortName": "dazzle",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/dazzle.png",
+   "attribute": "universal",
+   "notes": [
+    {
+     "text": "Base Intelligence reduced from 25 to 23",
+     "indent": 1,
+     "stat": "intelligence",
+     "kind": "nerf",
+     "magnitude": 1
+    },
+    {
+     "text": "Damage at level 1 decreased from 47-53 to 46-52",
+     "indent": 2,
+     "stat": "damage",
+     "kind": "nerf",
+     "magnitude": 1
+    }
+   ],
+   "talents": [
+    {
+     "text": "Level 10 Talent Shadow Wave Cast Range decreased from +125 to +100",
+     "indent": 1,
+     "kind": "nerf",
+     "magnitude": 2
+    }
+   ],
+   "abilities": [
+    {
+     "id": 1550,
+     "name": "Nothl Projection",
+     "shortName": "dazzle_nothl_projection",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/dazzle_nothl_projection.png",
+     "lines": [
+      {
+       "text": "Aghanim's Shard bonus cast range and leash range decreased from 250/500 to 200/450",
+       "indent": 1,
+       "info": "Total Cast Range: from 700 to 650; Total Leash Range: from 2100 to 2050",
+       "aghs": "shard",
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 4,
+    "rework": 0,
+    "neutral": 0,
+    "score": -5
+   }
+  },
+  {
+   "id": 33,
+   "name": "Enigma",
+   "shortName": "enigma",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/enigma.png",
+   "attribute": "universal",
+   "notes": [],
+   "talents": [
+    {
+     "text": "Level 20 Talent Eidolon Damage decreased from +30 to +25",
+     "indent": 1,
+     "kind": "nerf",
+     "magnitude": 2
+    }
+   ],
+   "abilities": [],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -2
+   }
+  },
+  {
+   "id": 41,
+   "name": "Faceless Void",
+   "shortName": "faceless_void",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/faceless_void.png",
+   "attribute": "agility",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5691,
+     "name": "Time Dilation",
+     "shortName": "faceless_void_time_dilation",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/faceless_void_time_dilation.png",
+     "lines": [
+      {
+       "text": "Bonus DPS per Stack increased from 6/8/10/12 to 9/10/11/12",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 2
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 1,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 2
+   }
+  },
+  {
+   "id": 121,
+   "name": "Grimstroke",
+   "shortName": "grimstroke",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/grimstroke.png",
+   "attribute": "intelligence",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 8000,
+     "name": "Stroke of Fate",
+     "shortName": "grimstroke_dark_artistry",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/grimstroke_dark_artistry.png",
+     "lines": [
+      {
+       "text": "Base Damage rescaled from 100/160/220/280 to 110/160/210/260",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    },
+    {
+     "id": 6491,
+     "name": "Soulbind",
+     "shortName": "grimstroke_soul_chain",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/grimstroke_soul_chain.png",
+     "lines": [
+      {
+       "text": "Cast Range rescaled from 700/800/900 to 800",
+       "indent": 1,
+       "kind": "neutral",
+       "magnitude": 1
+      }
+     ]
+    },
+    {
+     "id": 7852,
+     "name": "Dark Portrait",
+     "shortName": "grimstroke_dark_portrait",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/grimstroke_dark_portrait.png",
+     "lines": [
+      {
+       "text": "Illusion Bonus Movespeed decreased from 30% to 25%",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 2
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 2,
+    "rework": 0,
+    "neutral": 1,
+    "score": -3
+   }
+  },
+  {
+   "id": 72,
+   "name": "Gyrocopter",
+   "shortName": "gyrocopter",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/gyrocopter.png",
+   "attribute": "agility",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5363,
+     "name": "Flak Cannon",
+     "shortName": "gyrocopter_flak_cannon",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/gyrocopter_flak_cannon.png",
+     "lines": [
+      {
+       "text": "Cooldown decreased from 25s to 24s",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 1,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 1
+   }
+  },
+  {
+   "id": 59,
+   "name": "Huskar",
+   "shortName": "huskar",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/huskar.png",
+   "attribute": "strength",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5272,
+     "name": "Burning Spear",
+     "shortName": "huskar_burning_spear",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/huskar_burning_spear.png",
+     "lines": [
+      {
+       "text": "Max Health Burn increased from 0.5% to 0.6%",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 2
+      }
+     ]
+    },
+    {
+     "id": 5274,
+     "name": "Life Break",
+     "shortName": "huskar_life_break",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/huskar_life_break.png",
+     "lines": [
+      {
+       "text": "Cooldown decreased from 16/14/12s to 15/13/11s",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 1
+      },
+      {
+       "text": "Magic Resistance while leaping increased from 60% to 80%",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 2
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 3,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 5
+   }
+  },
+  {
+   "id": 8,
+   "name": "Juggernaut",
+   "shortName": "juggernaut",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png",
+   "attribute": "agility",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1210,
+     "name": "Bladeform",
+     "shortName": "juggernaut_bladeform",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/juggernaut_bladeform.png",
+     "lines": [
+      {
+       "text": "Max Stacks increased from 10 to 12",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 2
+      }
+     ]
+    },
+    {
+     "id": 5029,
+     "name": "Healing Ward",
+     "shortName": "juggernaut_healing_ward",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/juggernaut_healing_ward.png",
+     "lines": [
+      {
+       "text": "Mana Cost decreased from 120 to 110",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 2,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 3
+   }
+  },
+  {
+   "id": 145,
+   "name": "Kez",
+   "shortName": "kez",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/kez.png",
+   "attribute": "agility",
+   "notes": [
+    {
+     "text": "Base Intelligence decreased from 20 to 18",
+     "indent": 1,
+     "stat": "intelligence",
+     "kind": "nerf",
+     "magnitude": 1
+    },
+    {
+     "text": "Intelligence gain increased from 1.7 to 1.9",
+     "indent": 1,
+     "stat": "intelligence",
+     "kind": "buff",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1503,
+     "name": "Talon Toss",
+     "shortName": "kez_talon_toss",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/kez_talon_toss.png",
+     "lines": [
+      {
+       "text": "Damage increased from 60/120/180/240 to 80/140/200/260",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 2,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": 1
+   }
+  },
+  {
+   "id": 155,
+   "name": "Largo",
+   "shortName": "largo",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/largo.png",
+   "attribute": "strength",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1662,
+     "name": "Amphibian Rhapsody",
+     "shortName": "largo_amphibian_rhapsody",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/largo_amphibian_rhapsody.png",
+     "lines": [
+      {
+       "text": "Max Stacks rescaled from 5 to 4/5/6",
+       "indent": 1,
+       "kind": "neutral",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 1,
+    "score": 0
+   }
+  },
+  {
+   "id": 25,
+   "name": "Lina",
+   "shortName": "lina",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
+   "attribute": "intelligence",
+   "notes": [
+    {
+     "text": "Base Strength increased from 20 to 21",
+     "indent": 1,
+     "stat": "strength",
+     "kind": "buff",
+     "magnitude": 1
+    },
+    {
+     "text": "Agility gain increased from 2.4 to 2.6",
+     "indent": 1,
+     "stat": "agility",
+     "kind": "buff",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 944,
+     "name": "Flame Cloak",
+     "shortName": "lina_flame_cloak",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/lina_flame_cloak.png",
+     "lines": [
+      {
+       "text": "Magic Resistance increased from 35% to 40%",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 1
+      },
+      {
+       "text": "Duration increased from 7s to 8s",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 4,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 4
+   }
+  },
+  {
+   "id": 80,
+   "name": "Lone Druid",
+   "shortName": "lone_druid",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lone_druid.png",
+   "attribute": "agility",
+   "notes": [
+    {
+     "text": "Moving Aghanim's Scepter from Lone Druid to Spirit Bear and vice versa puts the item on a 6s cooldown, preventing it from being used",
+     "indent": 1,
+     "aghs": "scepter",
+     "kind": "neutral",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1888,
+     "name": "Summon Lone Druid",
+     "shortName": "lone_druid_spirit_bear_summon_druid",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/lone_druid_spirit_bear_summon_druid.png",
+     "lines": [
+      {
+       "text": "Now Lone Druid drops Everlasting items (Divine Rapier, Gem of True Sight) before his spirit is stored with the Spirit Bear",
+       "indent": 1,
+       "kind": "rework",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 0,
+    "rework": 1,
+    "neutral": 1,
+    "score": 0
+   }
+  },
+  {
+   "id": 77,
+   "name": "Lycan",
+   "shortName": "lycan",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lycan.png",
+   "attribute": "strength",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1921,
+     "name": "Pack Hunter",
+     "shortName": "lycan_pack_hunter",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/lycan_pack_hunter.png",
+     "lines": [
+      {
+       "text": "Now marks can only be applied by Lycan's units within 1200 units of him",
+       "indent": 1,
+       "kind": "rework",
+       "magnitude": 1
+      },
+      {
+       "text": "Still benefit from attacking marked units even outside of this radius",
+       "indent": 2,
+       "kind": "neutral",
+       "magnitude": 1
+      },
+      {
+       "text": "Can now be dispelled",
+       "indent": 1,
+       "kind": "rework",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 0,
+    "rework": 2,
+    "neutral": 1,
+    "score": 0
+   }
+  },
+  {
+   "id": 94,
+   "name": "Medusa",
+   "shortName": "medusa",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/medusa.png",
+   "attribute": "agility",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5507,
+     "name": "Stone Gaze",
+     "shortName": "medusa_stone_gaze",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/medusa_stone_gaze.png",
+     "lines": [
+      {
+       "text": "Duration decreased from 5/5.5/6s to 4.5/5/5.5s",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -1
+   }
+  },
+  {
+   "id": 82,
+   "name": "Meepo",
+   "shortName": "meepo",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/meepo.png",
+   "attribute": "universal",
+   "notes": [
+    {
+     "text": "Base Movement Speed decreased from 310 to 305",
+     "indent": 1,
+     "stat": "movement",
+     "kind": "nerf",
+     "magnitude": 1
+    },
+    {
+     "text": "Agility gain decreased from 2.1 to 2.0",
+     "indent": 1,
+     "stat": "agility",
+     "kind": "nerf",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5433,
+     "name": "Divided We Stand",
+     "shortName": "meepo_divided_we_stand",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/meepo_divided_we_stand.png",
+     "lines": [
+      {
+       "text": "Experience penalty time increased from 5s to 10s",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 3
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 3,
+    "rework": 0,
+    "neutral": 0,
+    "score": -5
+   }
+  },
+  {
+   "id": 10,
+   "name": "Morphling",
+   "shortName": "morphling",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/morphling.png",
+   "attribute": "agility",
+   "notes": [
+    {
+     "text": "Aghanim's Scepter no longer triggers additional casts on certain abilities",
+     "indent": 1,
+     "aghs": "scepter",
+     "kind": "rework",
+     "magnitude": 1
+    },
+    {
+     "text": "Chen's Holy Persuasion",
+     "indent": 2,
+     "kind": "neutral",
+     "magnitude": 1
+    },
+    {
+     "text": "Enchantress' Enchant",
+     "indent": 2,
+     "kind": "neutral",
+     "magnitude": 1
+    },
+    {
+     "text": "Phantom Assassin's Phantom Strike",
+     "indent": 2,
+     "kind": "neutral",
+     "magnitude": 1
+    },
+    {
+     "text": "Snapfire's Gobble Up",
+     "indent": 2,
+     "kind": "neutral",
+     "magnitude": 1
+    },
+    {
+     "text": "Spirit Breaker's Charge of Darkness",
+     "indent": 2,
+     "kind": "neutral",
+     "magnitude": 1
+    },
+    {
+     "text": "Spirit Breaker's Planar Pocket",
+     "indent": 2,
+     "kind": "neutral",
+     "magnitude": 1
+    },
+    {
+     "text": "Underlord’s Fiend’s Gate Portal",
+     "indent": 2,
+     "kind": "neutral",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5057,
+     "name": "Morph",
+     "shortName": "morphling_replicate",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/morphling_replicate.png",
+     "lines": [
+      {
+       "text": "No longer allows Morphling to Multicast when morphed into Ogre Magi",
+       "indent": 1,
+       "kind": "rework",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 0,
+    "rework": 2,
+    "neutral": 7,
+    "score": 0
+   }
+  },
+  {
+   "id": 89,
+   "name": "Naga Siren",
+   "shortName": "naga_siren",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/naga_siren.png",
+   "attribute": "agility",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1370,
+     "name": "Eelskin",
+     "shortName": "naga_siren_eelskin",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/naga_siren_eelskin.png",
+     "lines": [
+      {
+       "text": "Evasion per Naga increased from 4% + 0.1% per level to 5% + 0.1% per level",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 2
+      },
+      {
+       "text": "Radius increased from 900 to 1200",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 2
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 2,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 4
+   }
+  },
+  {
+   "id": 53,
+   "name": "Nature's Prophet",
+   "shortName": "furion",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/furion.png",
+   "attribute": "universal",
+   "notes": [],
+   "talents": [
+    {
+     "text": "Level 10 Talent Wrath of Nature Base Damage increased from +25 to +30",
+     "indent": 1,
+     "kind": "buff",
+     "magnitude": 2
+    }
+   ],
+   "abilities": [],
+   "summary": {
+    "buff": 1,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 2
+   }
+  },
+  {
+   "id": 36,
+   "name": "Necrophos",
+   "shortName": "necrolyte",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/necrolyte.png",
+   "attribute": "intelligence",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5161,
+     "name": "Reaper's Scythe",
+     "shortName": "necrolyte_reapers_scythe",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/necrolyte_reapers_scythe.png",
+     "lines": [
+      {
+       "text": "Cooldown decreased from 100s to 95s",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 1,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 1
+   }
+  },
+  {
+   "id": 57,
+   "name": "Omniknight",
+   "shortName": "omniknight",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/omniknight.png",
+   "attribute": "strength",
+   "notes": [
+    {
+     "text": "Agility Gain decreased from 1.7 to 1.5",
+     "indent": 1,
+     "stat": "agility",
+     "kind": "nerf",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -1
+   }
+  },
+  {
+   "id": 44,
+   "name": "Phantom Assassin",
+   "shortName": "phantom_assassin",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png",
+   "attribute": "agility",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5190,
+     "name": "Stifling Dagger",
+     "shortName": "phantom_assassin_stifling_dagger",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/phantom_assassin_stifling_dagger.png",
+     "lines": [
+      {
+       "text": "Attack Damage decreased from 30/45/60/75% to 25/40/55/70%",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    },
+    {
+     "id": 5191,
+     "name": "Phantom Strike",
+     "shortName": "phantom_assassin_phantom_strike",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/phantom_assassin_phantom_strike.png",
+     "lines": [
+      {
+       "text": "Bonus Attack Speed decreased from 80/120/160/200 to 75/100/125/150",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 2
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 2,
+    "rework": 0,
+    "neutral": 0,
+    "score": -3
+   }
+  },
+  {
+   "id": 12,
+   "name": "Phantom Lancer",
+   "shortName": "phantom_lancer",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_lancer.png",
+   "attribute": "agility",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1449,
+     "name": "Illusory Armaments",
+     "shortName": "phantom_lancer_illusory_armaments",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/phantom_lancer_illusory_armaments.png",
+     "lines": [
+      {
+       "text": "Damage decreased from 17% + 2% per 3 levels to 15% + 2% per 3 levels",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -1
+   }
+  },
+  {
+   "id": 137,
+   "name": "Primal Beast",
+   "shortName": "primal_beast",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/primal_beast.png",
+   "attribute": "strength",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1432,
+     "name": "Colossal",
+     "shortName": "primal_beast_colossal",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/primal_beast_colossal.png",
+     "lines": [
+      {
+       "text": "Slow Resistance per 100 Max Health decreased from 1% to 0.75%",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 2
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -2
+   }
+  },
+  {
+   "id": 32,
+   "name": "Riki",
+   "shortName": "riki",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/riki.png",
+   "attribute": "agility",
+   "notes": [
+    {
+     "text": "Base Agility decreased from 30 to 26",
+     "indent": 1,
+     "stat": "agility",
+     "kind": "nerf",
+     "magnitude": 1
+    },
+    {
+     "text": "Damage at level 1 decreased from 52-56 to 48-52",
+     "indent": 2,
+     "stat": "damage",
+     "kind": "nerf",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5142,
+     "name": "Smoke Screen",
+     "shortName": "riki_smoke_screen",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/riki_smoke_screen.png",
+     "lines": [
+      {
+       "text": "Cooldown increased from 15/14/13/12s to 16/15/14/13s",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    },
+    {
+     "id": 5144,
+     "name": "Cloak and Dagger",
+     "shortName": "riki_backstab",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/riki_backstab.png",
+     "lines": [
+      {
+       "text": "Bonus XP Hero Kill decreased from 130/260/390 to 100/200/300",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 2
+      },
+      {
+       "text": "Bonus XP Assist decreased from 100 to 50",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 3
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 5,
+    "rework": 0,
+    "neutral": 0,
+    "score": -8
+   }
+  },
+  {
+   "id": 16,
+   "name": "Sand King",
+   "shortName": "sand_king",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sand_king.png",
+   "attribute": "universal",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5102,
+     "name": "Burrowstrike",
+     "shortName": "sandking_burrowstrike",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/sandking_burrowstrike.png",
+     "lines": [
+      {
+       "text": "Aghanim's Scepter Stinger damage decreased from 75% to 70%",
+       "indent": 1,
+       "aghs": "scepter",
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -1
+   }
+  },
+  {
+   "id": 79,
+   "name": "Shadow Demon",
+   "shortName": "shadow_demon",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/shadow_demon.png",
+   "attribute": "intelligence",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5421,
+     "name": "Disruption",
+     "shortName": "shadow_demon_disruption",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/shadow_demon_disruption.png",
+     "lines": [
+      {
+       "text": "Bonus Base Damage decreased from 20/35/50/65 to 15/30/45/60",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -1
+   }
+  },
+  {
+   "id": 27,
+   "name": "Shadow Shaman",
+   "shortName": "shadow_shaman",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/shadow_shaman.png",
+   "attribute": "intelligence",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5080,
+     "name": "Shackles",
+     "shortName": "shadow_shaman_shackles",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/shadow_shaman_shackles.png",
+     "lines": [
+      {
+       "text": "Cooldown increased from 14/13/12/11s to 15/14/13/12s",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -1
+   }
+  },
+  {
+   "id": 128,
+   "name": "Snapfire",
+   "shortName": "snapfire",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/snapfire.png",
+   "attribute": "universal",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 6483,
+     "name": "Firesnap Cookie",
+     "shortName": "snapfire_firesnap_cookie",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/snapfire_firesnap_cookie.png",
+     "lines": [
+      {
+       "text": "Cooldown decreased from 18/17/16/15s to 17/16/15/14s",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 1
+      }
+     ]
+    },
+    {
+     "id": 6488,
+     "name": "Lil' Shredder",
+     "shortName": "snapfire_lil_shredder",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/snapfire_lil_shredder.png",
+     "lines": [
+      {
+       "text": "Mana Cost decreased from 70/80/90/100 to 60/65/70/75",
+       "indent": 1,
+       "kind": "buff",
+       "magnitude": 2
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 2,
+    "nerf": 0,
+    "rework": 0,
+    "neutral": 0,
+    "score": 3
+   }
+  },
+  {
+   "id": 18,
+   "name": "Sven",
+   "shortName": "sven",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sven.png",
+   "attribute": "strength",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 1234,
+     "name": "Wrath of God",
+     "shortName": "sven_wrath_of_god",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/sven_wrath_of_god.png",
+     "lines": [
+      {
+       "text": "Damage per Strength rescaled from 0.08 + 0.02 per level to 0.15 + 0.01 per level",
+       "indent": 1,
+       "info": "From 0.1-0.68 to 0.16-0.45",
+       "kind": "buff",
+       "magnitude": 3
+      }
+     ]
+    },
+    {
+     "id": 5097,
+     "name": "God's Strength",
+     "shortName": "sven_gods_strength",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/sven_gods_strength.png",
+     "lines": [
+      {
+       "text": "Slow Resistance decreased from 40% to 30%",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 2
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 1,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": 1
+   }
+  },
+  {
+   "id": 98,
+   "name": "Timbersaw",
+   "shortName": "shredder",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/shredder.png",
+   "attribute": "strength",
+   "notes": [
+    {
+     "text": "Attacks that miss Timbersaw (due to evasion, blindness, or uphill disadvantage) now provide Reactive Armor stacks",
+     "indent": 1,
+     "stat": "armor",
+     "kind": "rework",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [],
+   "summary": {
+    "buff": 0,
+    "nerf": 0,
+    "rework": 1,
+    "neutral": 0,
+    "score": 0
+   }
+  },
+  {
+   "id": 95,
+   "name": "Troll Warlord",
+   "shortName": "troll_warlord",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/troll_warlord.png",
+   "attribute": "agility",
+   "notes": [],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5508,
+     "name": "Berserker's Rage",
+     "shortName": "troll_warlord_berserkers_rage",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/troll_warlord_berserkers_rage.png",
+     "lines": [
+      {
+       "text": "Bonus Move Speed decreased from 15/25/35/45 to 15/20/25/30",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 2
+      }
+     ]
+    },
+    {
+     "id": 5512,
+     "name": "Battle Trance",
+     "shortName": "troll_warlord_battle_trance",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/troll_warlord_battle_trance.png",
+     "lines": [
+      {
+       "text": "Movement Speed Bonus decreased from 35% to 30%",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 2,
+    "rework": 0,
+    "neutral": 0,
+    "score": -3
+   }
+  },
+  {
+   "id": 92,
+   "name": "Visage",
+   "shortName": "visage",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/visage.png",
+   "attribute": "universal",
+   "notes": [
+    {
+     "text": "Intelligence gain decreased from 2.9 to 2.6",
+     "indent": 1,
+     "stat": "intelligence",
+     "kind": "nerf",
+     "magnitude": 1
+    },
+    {
+     "text": "Damage gain per level decreased from 3.1 to 3.0",
+     "indent": 2,
+     "stat": "damage",
+     "kind": "nerf",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 683,
+     "name": "Silent as the Grave",
+     "shortName": "visage_silent_as_the_grave",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/visage_silent_as_the_grave.png",
+     "lines": [
+      {
+       "text": "Cooldown increased from 45.75s - 0.75s per level to 45.5s - 0.5s per level",
+       "indent": 1,
+       "info": "From 45-23.25s to 45-30.5s",
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 3,
+    "rework": 0,
+    "neutral": 0,
+    "score": -3
+   }
+  },
+  {
+   "id": 42,
+   "name": "Wraith King",
+   "shortName": "skeleton_king",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/skeleton_king.png",
+   "attribute": "strength",
+   "notes": [
+    {
+     "text": "Agility gain decreased from 1.7 to 1.5",
+     "indent": 1,
+     "stat": "agility",
+     "kind": "nerf",
+     "magnitude": 1
+    }
+   ],
+   "talents": [],
+   "abilities": [
+    {
+     "id": 5087,
+     "name": "Bone Guard",
+     "shortName": "skeleton_king_bone_guard",
+     "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/skeleton_king_bone_guard.png",
+     "lines": [
+      {
+       "text": "Mana Cost increased from 70/80/90/100 to 70/85/100/115",
+       "indent": 1,
+       "kind": "nerf",
+       "magnitude": 1
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 2,
+    "rework": 0,
+    "neutral": 0,
+    "score": -2
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": 1942,
+   "name": "Bloodslinger",
+   "shortName": "bloodslinger",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bloodslinger.png",
+   "lines": [
+    {
+     "text": "Sling Grenade Health Cost increased from 75 to 100",
+     "indent": 1,
+     "kind": "nerf",
+     "magnitude": 2
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -2
+   }
+  },
+  {
+   "id": 160,
+   "name": "Eye of Skadi",
+   "shortName": "skadi",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/skadi.png",
+   "lines": [
+    {
+     "text": "All Attributes bonus decreased from +35 to +32",
+     "indent": 1,
+     "kind": "nerf",
+     "magnitude": 1
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 1,
+    "rework": 0,
+    "neutral": 0,
+    "score": -1
+   }
+  },
+  {
+   "id": 1951,
+   "name": "Greater Horn of Battle",
+   "shortName": "horn_of_battle_greater",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/horn_of_battle_greater.png",
+   "lines": [
+    {
+     "text": "Now correctly states that it summons Super Creeps when used, and Mega Creeps when all enemy barracks are destroyed",
+     "indent": 1,
+     "kind": "rework",
+     "magnitude": 1
+    }
+   ],
+   "summary": {
+    "buff": 0,
+    "nerf": 0,
+    "rework": 1,
+    "neutral": 0,
+    "score": 0
+   }
+  }
+ ],
+ "neutral_items": {
+  "sections": [],
+  "items": [
+   {
+    "id": 1157,
+    "name": "Safety Bubble",
+    "shortName": "safety_bubble",
+    "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/safety_bubble.png",
+    "lines": [
+     {
+      "text": "Bubbled Up damage taken by barrier on illusions now is amplified by the illusion's incoming damage taken percentage",
+      "indent": 1,
+      "kind": "rework",
+      "magnitude": 1
+     }
+    ],
+    "summary": {
+     "buff": 0,
+     "nerf": 0,
+     "rework": 1,
+     "neutral": 0,
+     "score": 0
+    }
+   }
+  ]
+ },
+ "neutral_creeps": {
+  "sections": [],
+  "creeps": [
+   {
+    "name": "Radigull",
+    "shortName": "radigull",
+    "lines": [
+     {
+      "text": "Eggstremism Fuse Duration increased from 2s to 2.5s",
+      "indent": 1,
+      "kind": "buff",
+      "magnitude": 2
+     }
+    ],
+    "summary": {
+     "buff": 1,
+     "nerf": 0,
+     "rework": 0,
+     "neutral": 0,
+     "score": 2
+    }
+   }
+  ]
+ }
+}

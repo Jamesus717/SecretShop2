@@ -1,13 +1,15 @@
 import type { Patch } from '../../data/patches';
+import { layerCounts } from '../../data/patches/helpers.mjs';
+import { PATCH_LATEST, PATCH_LATEST_TAB } from '../../data/patches/meta';
 import { AdminNote, Glyph, Hl, Icon, Rich } from './Lines';
 import { Empty } from './Lists';
-import { type TabId } from './patchSearch';
+import { latestLayer, type TabId } from './patchSearch';
 import styles from './Patch.module.css';
 
 const TYPE_LABEL = { hero: 'Hero', item: 'Item', general: 'General' } as const;
 const TAB_NAME: Record<string, string> = { general: 'General', 'neutral-items': 'Neutral items', items: 'Items', heroes: 'Heroes' };
 
-export default function Overview({ patch, q, goTab }: { patch: Patch; q: string; goTab: (t: TabId) => void }) {
+export default function Overview({ patch, q, goTab, date }: { patch: Patch; q: string; goTab: (t: TabId) => void; date: string }) {
   const h = patch.highlights;
   const verdicts = Object.values(h.heroVerdicts);
   const count = (v: string) => verdicts.filter((x) => x.verdict === v).length;
@@ -17,8 +19,23 @@ export default function Overview({ patch, q, goTab }: { patch: Patch; q: string;
   });
   const cards = patch.tldr.cards.filter((c) => !q || `${c.title} ${c.bullets.map((b) => b.text).join(' ')}`.toLowerCase().includes(q));
 
+  const layer = latestLayer(patch);
+  const lc = layer ? layerCounts(layer) : null;
+
   return (
     <div className={styles.stack}>
+      {!q && lc && (
+        <aside className={styles.callout} aria-labelledby="ov-layer">
+          <div>
+            <h2 id="ov-layer" className={styles.calloutTitle}><span className={styles.layerTag}>{PATCH_LATEST}</span> is out</h2>
+            <p className={styles.calloutText}>
+              A small follow-up patch on {date}: {lc.heroes} heroes, {lc.items} items, {lc.neutralItems} neutral item{lc.neutralItems === 1 ? '' : 's'} and {lc.lines} changes in all.
+              Those lines are also marked below.
+            </p>
+          </div>
+          <button type="button" className={styles.link} onClick={() => goTab(PATCH_LATEST_TAB as TabId)}>See what changed in {PATCH_LATEST}</button>
+        </aside>
+      )}
       {!q && (
         <section aria-label="Patch at a glance">
           <dl className={styles.stats}>

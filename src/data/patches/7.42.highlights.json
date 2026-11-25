@@ -108,17 +108,6 @@
  "topBuffs": [
   {
    "type": "hero",
-   "ref": "broodmother",
-   "name": "Broodmother",
-   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/broodmother.png",
-   "score": 13,
-   "lines": [
-    "Spider's Milk: Heal Amount increased from 1.9% + 0.1% per hero level to 2.9% + 0.1% per hero level",
-    "Spider's Milk: Radius increased from 600 to 900"
-   ]
-  },
-  {
-   "type": "hero",
    "ref": "ringmaster",
    "name": "Ringmaster",
    "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ringmaster.png",
@@ -130,24 +119,24 @@
   },
   {
    "type": "hero",
-   "ref": "medusa",
-   "name": "Medusa",
-   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/medusa.png",
-   "score": 10,
+   "ref": "broodmother",
+   "name": "Broodmother",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/broodmother.png",
+   "score": 11,
    "lines": [
-    "Gorgon's Grasp: Cast Point decreased from 0.4s to 0.2s",
-    "Gorgon's Grasp: Impact Damage rescaled from 30/70/110/150 to 60/120/180/240"
+    "Spider's Milk: Heal Amount increased from 1.9% + 0.1% per hero level to 2.9% + 0.1% per hero level",
+    "Spider's Milk: Radius increased from 600 to 900"
    ]
   },
   {
    "type": "hero",
-   "ref": "beastmaster",
-   "name": "Beastmaster",
-   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/beastmaster.png",
-   "score": 8,
+   "ref": "medusa",
+   "name": "Medusa",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/medusa.png",
+   "score": 9,
    "lines": [
-    "Summon Raptors: Cooldown decreased from 30s to 25s",
-    "Agility gain increased from 2.0 to 2.3"
+    "Gorgon's Grasp: Cast Point decreased from 0.4s to 0.2s",
+    "Gorgon's Grasp: Impact Damage rescaled from 30/70/110/150 to 60/120/180/240"
    ]
   },
   {
@@ -184,6 +173,28 @@
    ]
   },
   {
+   "type": "hero",
+   "ref": "bristleback",
+   "name": "Bristleback",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bristleback.png",
+   "score": 7,
+   "lines": [
+    "Base Damage increased by 3",
+    "Damage at level 1 increased from 53-59 to 56-62"
+   ]
+  },
+  {
+   "type": "hero",
+   "ref": "faceless_void",
+   "name": "Faceless Void",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/faceless_void.png",
+   "score": 7,
+   "lines": [
+    "Time Dilation: Aghanim's Shard Attack Speed Slow/Gain increased from 9/10/11/12 to 17/18/19/20",
+    "Time Dilation: Bonus DPS per stack increased from 4/6/8/10 to 6/8/10/12"
+   ]
+  },
+  {
    "type": "item",
    "ref": "harpoon",
    "name": "Harpoon",
@@ -203,17 +214,6 @@
    "lines": [
     "Armor Power: Damage per armor increased from 0.25% to 0.55845%",
     "Battery Assault: Mana Cost decreased from 75/80/85/90 to 70/75/80/85"
-   ]
-  },
-  {
-   "type": "hero",
-   "ref": "night_stalker",
-   "name": "Night Stalker",
-   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/night_stalker.png",
-   "score": 6,
-   "lines": [
-    "Hunter in the Night: Aghanim's Scepter Bonus Attack Speed increased from 50 to 70",
-    "Midnight Feast: Max Health Restore rescaled from 10/15/20/25% to 12/16/20/24%"
    ]
   }
  ],
@@ -242,6 +242,28 @@
   },
   {
    "type": "hero",
+   "ref": "brewmaster",
+   "name": "Brewmaster",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/brewmaster.png",
+   "score": -9,
+   "lines": [
+    "Primal Split: Earth's Demolish damage decreased from 40/80/120/160 to 30/60/90/120",
+    "Liquid Courage: Now has an internal 15s cooldown"
+   ]
+  },
+  {
+   "type": "hero",
+   "ref": "enigma",
+   "name": "Enigma",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/enigma.png",
+   "score": -9,
+   "lines": [
+    "Demonic Summoning: Eidolon health regeneration decreased from 4 to 1/2/3/4",
+    "Black Hole: Level 10 Talent Black Hole Damage Per Second decreased from +50 to +40"
+   ]
+  },
+  {
+   "type": "hero",
    "ref": "obsidian_destroyer",
    "name": "Outworld Destroyer",
    "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/obsidian_destroyer.png",
@@ -263,6 +285,32 @@
    ]
   },
   {
+   "type": "hero",
+   "ref": "dazzle",
+   "name": "Dazzle",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/dazzle.png",
+   "score": -8,
+   "lines": [
+    "Nothl Projection: Min Duration decreased from 5s to 1s",
+    "Nothl Projection: Soul Return Time decreased from 0.75s to 0.5s"
+   ]
+  },
+  {
+   "type": "hero",
+   "ref": "riki",
+   "name": "Riki",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/riki.png",
+   "score": -8,
+   "lines": [
+    "Cloak and Dagger: Bonus XP Assist decreased from 100 to 50",
+    "Cloak and Dagger: Bonus XP Hero Kill decreased from 130/260/390 to 100/200/300"
+   ],
+   "layers": [
+    "7.42a",
+    "7.42a"
+   ]
+  },
+  {
    "type": "item",
    "ref": "heavens_halberd",
    "name": "Heaven's Halberd",
@@ -275,64 +323,20 @@
   },
   {
    "type": "hero",
-   "ref": "brewmaster",
-   "name": "Brewmaster",
-   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/brewmaster.png",
+   "ref": "phantom_lancer",
+   "name": "Phantom Lancer",
+   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_lancer.png",
    "score": -7,
    "lines": [
-    "Primal Split: Earth's Demolish damage decreased from 40/80/120/160 to 30/60/90/120",
-    "Liquid Courage: Now has an internal 15s cooldown"
-   ]
-  },
-  {
-   "type": "hero",
-   "ref": "enigma",
-   "name": "Enigma",
-   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/enigma.png",
-   "score": -7,
-   "lines": [
-    "Demonic Summoning: Eidolon health regeneration decreased from 4 to 1/2/3/4",
-    "Black Hole: Level 10 Talent Black Hole Damage Per Second decreased from +50 to +40"
-   ]
-  },
-  {
-   "type": "hero",
-   "ref": "skywrath_mage",
-   "name": "Skywrath Mage",
-   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/skywrath_mage.png",
-   "score": -7,
-   "lines": [
-    "Shield of the Scion: Duration decreased from 12s to 10s",
-    "Ancient Seal: Increased Magic Damage decreased from 20/25/30/35% to 16/20/24/28%"
-   ]
-  },
-  {
-   "type": "hero",
-   "ref": "dawnbreaker",
-   "name": "Dawnbreaker",
-   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/dawnbreaker.png",
-   "score": -6,
-   "lines": [
-    "Break of Dawn: Max Vision Increase decreased from 20% to 15%",
-    "Break of Dawn: Now fully disabled by Break"
-   ]
-  },
-  {
-   "type": "hero",
-   "ref": "nyx_assassin",
-   "name": "Nyx Assassin",
-   "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nyx_assassin.png",
-   "score": -6,
-   "lines": [
-    "Mind Flare: Max Mana as Damage decreased from 25/30/35/40% to 20/25/30/35%",
-    "Burrow: Burrow Bonus Cast Range decreased from 500 to 400"
+    "Agility gain decreased from 3.4 to 3.2",
+    "Phantom Rush: Aghanim's Scepter bonus max rush distance decreased from 575 to 525"
    ]
   }
  ],
  "heroVerdicts": {
   "abaddon": {
    "verdict": "mixed",
-   "net": 3,
+   "net": -1,
    "line": "Curse of Avernus: Duration increased from 2s to 3s | Withering Mist: Max Health Restoration Reduction increased from 29.5% + 0.5% per hero level to 40% + 1% per hero level"
   },
   "alchemist": {
@@ -371,8 +375,8 @@
    "line": "Sticky Napalm: Damage per stack increased from 2.5/5/7.5/10 to 6/12/18/24 | Sticky Napalm: Movement Slow per stack increased from 0.75/1.5/2.25/3% to 2/4/6/8%"
   },
   "beastmaster": {
-   "verdict": "buffed",
-   "net": 8,
+   "verdict": "mixed",
+   "net": 3,
    "line": "Summon Raptors: Cooldown decreased from 30s to 25s | Agility gain increased from 2.0 to 2.3"
   },
   "bloodseeker": {
@@ -387,27 +391,27 @@
   },
   "brewmaster": {
    "verdict": "nerfed",
-   "net": -7,
+   "net": -9,
    "line": "Primal Split: Earth's Demolish damage decreased from 40/80/120/160 to 30/60/90/120 | Liquid Courage: Now has an internal 15s cooldown"
   },
   "bristleback": {
    "verdict": "buffed",
-   "net": 4,
+   "net": 7,
    "line": "Base Damage increased by 3 | Damage at level 1 increased from 53-59 to 56-62"
   },
   "broodmother": {
    "verdict": "buffed",
-   "net": 13,
+   "net": 11,
    "line": "Spider's Milk: Heal Amount increased from 1.9% + 0.1% per hero level to 2.9% + 0.1% per hero level | Spider's Milk: Radius increased from 600 to 900"
   },
   "centaur": {
-   "verdict": "nerfed",
-   "net": -4,
-   "line": "Horsepower: Now fully disabled by Break | Double Edge: Strength Damage decreased from 60/90/120/150% to 60/85/110/135%"
+   "verdict": "mixed",
+   "net": -1,
+   "line": "Double Edge: Damage increased from 120/180/240/300 to 120/190/260/330 | Talent: Level 20 Talent Stampede Cooldown Reduction increased from 25s to 30s"
   },
   "chaos_knight": {
    "verdict": "reworked",
-   "net": 0,
+   "net": -1,
    "line": "Removed Fundamental Forging Innate Ability | Ahead, Armageddon: New innate ability"
   },
   "chen": {
@@ -446,9 +450,9 @@
    "line": "Break of Dawn: Max Vision Increase decreased from 20% to 15% | Break of Dawn: Now fully disabled by Break"
   },
   "dazzle": {
-   "verdict": "mixed",
-   "net": -3,
-   "line": "Nothl Projection: Travel speed on cast increased from 1200 to 1700"
+   "verdict": "nerfed",
+   "net": -8,
+   "line": "Nothl Projection: Min Duration decreased from 5s to 1s | Nothl Projection: Soul Return Time decreased from 0.75s to 0.5s"
   },
   "death_prophet": {
    "verdict": "nerfed",
@@ -502,23 +506,23 @@
   },
   "enigma": {
    "verdict": "nerfed",
-   "net": -7,
+   "net": -9,
    "line": "Demonic Summoning: Eidolon health regeneration decreased from 4 to 1/2/3/4 | Black Hole: Level 10 Talent Black Hole Damage Per Second decreased from +50 to +40"
   },
   "faceless_void": {
    "verdict": "buffed",
-   "net": 5,
+   "net": 7,
    "line": "Time Dilation: Aghanim's Shard Attack Speed Slow/Gain increased from 9/10/11/12 to 17/18/19/20 | Time Dilation: Bonus DPS per stack increased from 4/6/8/10 to 6/8/10/12"
   },
   "grimstroke": {
    "verdict": "mixed",
-   "net": 1,
+   "net": -2,
    "line": "Base Damage increased by 2 | Damage at level 1 increased from 47-51 to 49-53"
   },
   "gyrocopter": {
    "verdict": "mixed",
-   "net": 0,
-   "line": "Call Down: Radius increased from 400 to 425 | Talent: Level 10 Talent Health increased from +150 to +175"
+   "net": 1,
+   "line": "Flak Cannon: Cooldown decreased from 25s to 24s | Call Down: Radius increased from 400 to 425"
   },
   "hoodwink": {
    "verdict": "mixed",
@@ -526,9 +530,9 @@
    "line": "Scurry: Bonus Movement Speed increased from 15/20/25/30% to 20/24/28/32% | Bushwhack: Radius increased from 265 to 275"
   },
   "huskar": {
-   "verdict": "mixed",
-   "net": 1,
-   "line": "Agility gain increased from 1.5 to 1.8"
+   "verdict": "buffed",
+   "net": 6,
+   "line": "Agility gain increased from 1.5 to 1.8 | Burning Spear: Max Health Burn increased from 0.5% to 0.6%"
   },
   "invoker": {
    "verdict": "nerfed",
@@ -546,9 +550,9 @@
    "line": "Base Mana Regen increased by 0.25 | Strength gain increased from 2.6 to 2.8"
   },
   "juggernaut": {
-   "verdict": "reworked",
-   "net": 1,
-   "line": "Removed Swiftslash ability | Blade Fury: Juggernaut is now fully disarmed during Blade Fury"
+   "verdict": "buffed",
+   "net": 4,
+   "line": "Bladeform: Max Stacks increased from 10 to 12 | Blade Fury: Now applies Basic dispel at the end of the spell instead of a Strong one"
   },
   "keeper_of_the_light": {
    "verdict": "nerfed",
@@ -557,7 +561,7 @@
   },
   "kez": {
    "verdict": "mixed",
-   "net": 2,
+   "net": 3,
    "line": "Shodo Sai: Critical Chance increased from 20% to 24% | Raptor Dance: Max Health Damage increased from 2.5% to 2.75/3.25/3.75%"
   },
   "kunkka": {
@@ -591,9 +595,9 @@
    "line": "Infest: Self Max HP Regen decreased from 3/4/5% to 2/3/4% | Infest: Aghanim's Scepter Self Max HP Regen decreased from 6/8/10% to 4/6/8%"
   },
   "lina": {
-   "verdict": "nerfed",
-   "net": -3,
-   "line": "Laguna Blade: Damage decreased from 400/580/760 to 360/525/690 | Flame Cloak: Spell Amp decreased from 35% to 30%"
+   "verdict": "mixed",
+   "net": 1,
+   "line": "Base Strength increased from 20 to 21 | Agility gain increased from 2.4 to 2.6"
   },
   "lion": {
    "verdict": "nerfed",
@@ -632,12 +636,12 @@
   },
   "medusa": {
    "verdict": "buffed",
-   "net": 10,
+   "net": 9,
    "line": "Gorgon's Grasp: Cast Point decreased from 0.4s to 0.2s | Gorgon's Grasp: Impact Damage rescaled from 30/70/110/150 to 60/120/180/240"
   },
   "meepo": {
-   "verdict": "buffed",
-   "net": 5,
+   "verdict": "mixed",
+   "net": 0,
    "line": "Dig: Max HP Restore increased from 25% to 50% | Damage gain per level increased from 2.1 to 2.7"
   },
   "mirana": {
@@ -651,9 +655,9 @@
    "line": "Boundless Strike: Bonus Damage increased from 20/40/60/80 to 25/50/75/100 | Boundless Strike: Cooldown decreased from 24/21/18/15s to 24/20/16/12s"
   },
   "morphling": {
-   "verdict": "mixed",
+   "verdict": "reworked",
    "net": 1,
-   "line": "Strength gain increased from 2.6 to 2.8 | Intelligence gain increased from 1.8 to 2.0"
+   "line": "Morph: Aghanim's Scepter reworked | Aghanim's Scepter no longer triggers additional casts on certain abilities"
   },
   "muerta": {
    "verdict": "mixed",
@@ -661,18 +665,18 @@
    "line": "Min Base Damage increased by 4 | Damage at level 1 rescaled from 47-55 to 51-54"
   },
   "naga_siren": {
-   "verdict": "reworked",
-   "net": 1,
-   "line": "Talent: Level 15 Talent -75% Mirror Image Illusion Damage Taken replaced with +3% Eelskin Evasion per Naga | Talent: Level 20 Talent +1 Mirror Image Illusion replaced with -6s Mirror Image Cooldown"
+   "verdict": "buffed",
+   "net": 5,
+   "line": "Eelskin: Evasion per Naga increased from 4% + 0.1% per level to 5% + 0.1% per level | Eelskin: Radius increased from 900 to 1200"
   },
   "furion": {
    "verdict": "mixed",
-   "net": 1,
+   "net": 3,
    "line": "Sprout: Damage increased from 70/130/190/250 to 70/140/210/280 | Nature's Call: Treant Health rescaled from 450 to 425/450/475/500"
   },
   "necrolyte": {
    "verdict": "nerfed",
-   "net": -5,
+   "net": -4,
    "line": "Sadist: HP/Mana Regen decreased from 3.8 + 0.2 per level to 3.3 + 0.2 per level | Heartstopper Aura: Aghanim's Scepter damage as a percentage of Necrophos's current health regeneration decreased from 50% to 45%"
   },
   "night_stalker": {
@@ -692,7 +696,7 @@
   },
   "omniknight": {
    "verdict": "mixed",
-   "net": 1,
+   "net": 0,
    "line": "Hammer of Purity: Now heals when attacking non-hero targets with 40% of normal value"
   },
   "oracle": {
@@ -712,12 +716,12 @@
   },
   "phantom_assassin": {
    "verdict": "mixed",
-   "net": 3,
+   "net": 0,
    "line": "Blur: Mana Cost decreased from 50 to 40 | Blur: Bonus movement speed rescaled from 9.5% + 0.5% per level to 12% + 0.4% per level"
   },
   "phantom_lancer": {
    "verdict": "nerfed",
-   "net": -6,
+   "net": -7,
    "line": "Agility gain decreased from 3.4 to 3.2 | Phantom Rush: Aghanim's Scepter bonus max rush distance decreased from 575 to 525"
   },
   "phoenix": {
@@ -727,7 +731,7 @@
   },
   "primal_beast": {
    "verdict": "mixed",
-   "net": -1,
+   "net": -3,
    "line": "Max Base Damage increased by 10 | Damage at level 1 increased from 62-64 to 62-74"
   },
   "puck": {
@@ -756,9 +760,9 @@
    "line": "Max Base Damage increased by 7 | Static Link: Mana Cost decreased from 65 to 45/50/55/60"
   },
   "riki": {
-   "verdict": "mixed",
-   "net": 0,
-   "line": "Base Health Regen increased by 0.5 | Smoke Screen: Miss Rate increased from 40/50/60/70% to 55/60/65/70%"
+   "verdict": "nerfed",
+   "net": -8,
+   "line": "Cloak and Dagger: Bonus XP Assist decreased from 100 to 50 | Cloak and Dagger: Bonus XP Hero Kill decreased from 130/260/390 to 100/200/300"
   },
   "ringmaster": {
    "verdict": "buffed",
@@ -771,13 +775,13 @@
    "line": "Arcane Supremacy: Spell Amplification decreased from 11/16/21/26% to 9/13/17/21% | Arcane Supremacy: Cast Range decreased from 60/120/180/240 to 50/100/150/200"
   },
   "sand_king": {
-   "verdict": "buffed",
-   "net": 2,
-   "line": "Stinger: Inner radius rescaled from 125 to 120/140/160/180 | Stinger: Bonus Damage increased from 50/75/100/125 to 50/80/110/140"
+   "verdict": "reworked",
+   "net": 1,
+   "line": "Burrowstrike: Now upgraded with Aghanim's Scepter | Stinger: Now has 60% Item Potency"
   },
   "shadow_demon": {
    "verdict": "mixed",
-   "net": 0,
+   "net": -1,
    "line": "Demonic Cleanse: Cooldown decreased from 60s to 40s"
   },
   "nevermore": {
@@ -787,7 +791,7 @@
   },
   "shadow_shaman": {
    "verdict": "mixed",
-   "net": 0,
+   "net": -1,
    "line": "Fowl Play: Total Chickens changed from 1 + 1 per 5 levels to 3 at all times | Hex: Mana Cost decreased from 130/150/170/190 to 120/140/160/180"
   },
   "silencer": {
@@ -811,9 +815,9 @@
    "line": "Base Damage decreased by 2 | Damage at level 1 decreased from 58-64 to 56-62"
   },
   "snapfire": {
-   "verdict": "mixed",
-   "net": 1,
-   "line": "Lil' Shredder: Cooldown decreased from 24/20/16/12s to 21/18/15/12s | Mortimer Kisses: Damage per glob increased from 170/250/330 to 180/250/320"
+   "verdict": "buffed",
+   "net": 4,
+   "line": "Lil' Shredder: Mana Cost decreased from 70/80/90/100 to 60/65/70/75 | Lil' Shredder: Cooldown decreased from 24/20/16/12s to 21/18/15/12s"
   },
   "sniper": {
    "verdict": "nerfed",
@@ -837,8 +841,8 @@
   },
   "sven": {
    "verdict": "mixed",
-   "net": 0,
-   "line": "Storm Hammer: Aghanim's Scepter bonus Cast Range and Projectile Speed increased from +25% to +30% | Warcry: Aghanim's Shard Physical Barrier amount increased from 300 to 350"
+   "net": 1,
+   "line": "Wrath of God: Damage per Strength rescaled from 0.08 + 0.02 per level to 0.15 + 0.01 per level | Storm Hammer: Aghanim's Scepter bonus Cast Range and Projectile Speed increased from +25% to +30%"
   },
   "techies": {
    "verdict": "mixed",
@@ -881,9 +885,9 @@
    "line": "Leech Seed: Mana Cost decreased from 35 to 20 | Talent: Level 25 Talent Leech Seed Cooldown Reduction increased from 3s to 5s"
   },
   "troll_warlord": {
-   "verdict": "mixed",
-   "net": 1,
-   "line": "Base Health Regen increased by 1 | Battle Trance: Now grants 15/20/25% Status Resistance"
+   "verdict": "nerfed",
+   "net": -2,
+   "line": "Berserker's Rage: Bonus Move Speed decreased from 15/25/35/45 to 15/20/25/30 | Battle Trance: No longer grants 35% Slow Resistance"
   },
   "tusk": {
    "verdict": "buffed",
@@ -921,8 +925,8 @@
    "line": "Predator: Damage increased from 0.25 + 0.05 per level to 0.24 + 0.06 per level | Talent: Level 15 Talent Nethertoxin Min/Max Damage increased from +20/40 to +20/50"
   },
   "visage": {
-   "verdict": "buffed",
-   "net": 3,
+   "verdict": "mixed",
+   "net": 0,
    "line": "Base Agility increased from 11 to 12 | Damage at level 1 increased from 45-55 to 46-56"
   },
   "void_spirit": {
@@ -956,9 +960,9 @@
    "line": "Death Ward: Mana Cost increased from 200 to 200/250/300 | Talent: Level 10 Talent Health decreased from +200 to +175"
   },
   "skeleton_king": {
-   "verdict": "mixed",
-   "net": -3,
-   "line": "Wraithfire Blast: Stun duration increased from 1/1.2/1.4/1.6s to 1.2/1.4/1.6/1.8s | Bone Guard: Skeleton Hero Bonus Damage rescaled from 25% to 24/28/32/36%"
+   "verdict": "nerfed",
+   "net": -5,
+   "line": "Agility gain decreased from 1.7 to 1.5 | Bone Guard: Cooldown increased from 42s to 45s"
   },
   "zuus": {
    "verdict": "mixed",

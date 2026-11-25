@@ -45,6 +45,11 @@ export function Marker({ kind, magnitude = 1 }: { kind: ChangeKind; magnitude?: 
   );
 }
 
+/** "7.42a" label on a line that came from a follow-up patch. Text, so colour is never the only signal. */
+export function LayerTag({ layer }: { layer: string }) {
+  return <span className={styles.layerTag} title={`Changed in ${layer}`}>{layer}<span className="visually-hidden">: </span></span>;
+}
+
 const REQ = /^(Requires .*?)\.?\s+(Total cost: [\d,]+g)\s*$/;
 
 /** Valve text, with long "Requires ..." recipes split so the total cost stands out. */
@@ -69,7 +74,7 @@ export function LineList({ lines, q }: { lines: PatchLine[]; q: string }) {
         ) : (
           <li key={i} className={`${styles.line} ${l.indent > 1 ? styles.deep : ''}`}>
             <span className={styles.lineBody}>
-              <span><Marker kind={l.kind} magnitude={l.magnitude} /><LineText text={l.text} q={q} />{l.aghs && <span className={styles.aghs}>{l.aghs === 'scepter' ? 'Scepter' : 'Shard'}</span>}</span>
+              <span>{l.layer && <LayerTag layer={l.layer} />}<Marker kind={l.kind} magnitude={l.magnitude} /><LineText text={l.text} q={q} />{l.aghs && <span className={styles.aghs}>{l.aghs === 'scepter' ? 'Scepter' : 'Shard'}</span>}</span>
               {l.info && <span className={styles.info}><Rich text={l.info} q={q} /></span>}
             </span>
           </li>

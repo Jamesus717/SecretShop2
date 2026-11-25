@@ -6,9 +6,14 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { mergeLayer, scoreLines, verdictFor } from '../src/data/patches/helpers.mjs';
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'patches');
-const patch = JSON.parse(await readFile(path.join(dir, '7.42.json'), 'utf8'));
+// Verdicts and the biggest buffs/nerfs describe the game as it is now: 7.42 with 7.42a laid on top
+// (same merge the app uses), so a 7.42a tweak that changes a hero's verdict shows up here.
+const base = JSON.parse(await readFile(path.join(dir, '7.42.json'), 'utf8'));
+const follow = JSON.parse(await readFile(path.join(dir, '7.42a.json'), 'utf8'));
+const patch = mergeLayer(base, follow, '7.42a');
 
 // every Valve line, with its owner
 const owners = [];
@@ -58,23 +63,15 @@ const crazyChanges = CRAZY.map(([type, ref, line, blurb], i) => {
 });
 
 // ---- scoring
-function score(os) {
-  let buff = 0, nerf = 0, rework = 0;
-  for (const { l } of os) {
-    if (l.heading) continue;
-    if (l.kind === 'buff') buff += l.magnitude;
-    else if (l.kind === 'nerf') nerf += l.magnitude;
-    else if (l.kind === 'rework') rework++;
-  }
-  return { buff, nerf, rework, net: buff - nerf };
-}
-function bestLines(os, kind, n = 2) {
+const score = (os) => scoreLines(os.map((o) => o.l));
+function bestOwners(os, kind, n = 2) {
   return os
     .filter(({ l }) => !l.heading && l.kind === kind)
     .sort((a, b) => (a.sub === 'Talent') - (b.sub === 'Talent') || b.l.magnitude - a.l.magnitude)
-    .slice(0, n)
-    .map(({ sub, l }) => (sub ? `${sub}: ${l.text}` : l.text));
+    .slice(0, n);
 }
+const lineText = ({ sub, l }) => (sub ? `${sub}: ${l.text}` : l.text);
+const bestLines = (os, kind, n = 2) => bestOwners(os, kind, n).map(lineText);
 const group = (type) => {
   const m = new Map();
   for (const o of owners.filter((x) => x.type === type)) {
@@ -100,20 +97,21 @@ const pick = (kind) =>
   [...rows]
     .sort((a, b) => (kind === 'buff' ? b.net - a.net : a.net - b.net))
     .slice(0, 10)
-    .map((r) => ({ type: r.type, ref: r.ref, name: r.name, icon: r.icon, score: r.net, lines: bestLines(r.os, kind) }));
+    .map((r) => {
+      const best = bestOwners(r.os, kind);
+      const m = { type: r.type, ref: r.ref, name: r.name, icon: r.icon, score: r.net, lines: best.map(lineText) };
+      // parallel to `lines`: which follow-up patch a line came from (null = 7.42), so the page can label it
+      if (best.some((o) => o.l.layer)) m.layers = best.map((o) => o.l.layer ?? null);
+      return m;
+    });
 const topBuffs = pick('buff');
 const topNerfs = pick('nerf');
 
 // ---- hero verdicts
 const heroVerdicts = {};
 for (const r of rows.filter((x) => x.type === 'hero')) {
-  const { buff, nerf, rework, net } = r;
-  let verdict;
-  if (buff >= 3 && nerf >= 3 && Math.min(buff, nerf) / Math.max(buff, nerf) >= 0.5) verdict = 'mixed';
-  else if (net >= 2) verdict = 'buffed';
-  else if (net <= -2) verdict = 'nerfed';
-  else if (rework >= 3) verdict = 'reworked';
-  else verdict = 'mixed';
+  const { net } = r;
+  const verdict = verdictFor(r);
   const first = verdict === 'reworked' ? bestLines(r.os, 'rework', 2) : bestLines(r.os, verdict === 'nerfed' ? 'nerf' : 'buff', 2);
   const line = first.length ? first.join(' | ') : bestLines(r.os, 'rework', 1).join(' | ');
   heroVerdicts[r.ref] = { verdict, net, line };

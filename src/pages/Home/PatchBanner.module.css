@@ -31,3 +31,10 @@
   .row { grid-column: 2; grid-row: 2; margin-top: 0; align-self: end; }
   .cta { grid-column: 2; grid-row: 3; justify-self: start; align-self: start; }
 }
+.layer {
+  display: inline-block; margin-top: 14px; min-height: 44px; padding-block: 10px;
+  color: var(--gold-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+@media (min-width: 960px) {
+  .layer { grid-column: 2; grid-row: 4; justify-self: start; margin-top: 4px; }
+}

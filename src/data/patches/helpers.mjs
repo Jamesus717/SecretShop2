@@ -143,6 +143,8 @@ export function classifyLine(text) {
   }
   if (/\b(now|is) (fully |partially )?disabled by break|now has an internal \d+s? cooldown|\bno longer (grants|provides|gives|upgraded)\b/i.test(plain))
     return { kind: 'nerf', magnitude: 1, directional: false };
+  // "Now can be used only once per ..." is a restriction even though it starts with "now can".
+  if (/^now can be (used|cast|applied) only\b|\bonly once per\b/i.test(plain)) return { kind: 'nerf', magnitude: 1, directional: false };
   if (/^(no longer (costs|has a cooldown|requires|goes on cooldown|causes)\b|now (also )?(provides|grants|applies|heals|works|counts|can)\b|may now\b|now has \d+ (ability )?charges|now cannot be dispelled)/i.test(plain))
     return { kind: 'buff', magnitude: 1, directional: false };
   if (/^removed .* (ability|innate)/i.test(plain)) return { kind: 'rework', magnitude: 2, directional: false };
@@ -151,4 +153,133 @@ export function classifyLine(text) {
     return { kind: 'rework', magnitude: /reworked|replaced|new/i.test(plain) ? 2 : 1, directional: false };
   if (/\bnow\b/i.test(plain)) return { kind: 'rework', magnitude: 1, directional: false };
   return { kind: 'neutral', magnitude: 1, directional: false };
+}
+
+/** Per-entry tally of change lines (headings carry no change). `score` = sum of buff magnitudes minus nerf magnitudes. */
+export function summarise(lines) {
+  const s = { buff: 0, nerf: 0, rework: 0, neutral: 0, score: 0 };
+  for (const l of lines) {
+    if (l.heading) continue;
+    s[l.kind]++;
+    if (l.kind === 'buff') s.score += l.magnitude;
+    if (l.kind === 'nerf') s.score -= l.magnitude;
+  }
+  return s;
+}
+
+/** Every change line of a hero: hero notes, talents, then all abilities. */
+export function heroLines(h) {
+  return [...h.notes, ...h.talents, ...h.abilities.flatMap((a) => a.lines)];
+}
+
+/** Magnitude-weighted score used for verdicts and the biggest buffs/nerfs lists. */
+export function scoreLines(lines) {
+  let buff = 0, nerf = 0, rework = 0;
+  for (const l of lines) {
+    if (l.heading) continue;
+    if (l.kind === 'buff') buff += l.magnitude;
+    else if (l.kind === 'nerf') nerf += l.magnitude;
+    else if (l.kind === 'rework') rework++;
+  }
+  return { buff, nerf, rework, net: buff - nerf };
+}
+
+/** buffed | nerfed | reworked | mixed from a scoreLines() result. */
+export function verdictFor({ buff, nerf, rework, net }) {
+  if (buff >= 3 && nerf >= 3 && Math.min(buff, nerf) / Math.max(buff, nerf) >= 0.5) return 'mixed';
+  if (net >= 2) return 'buffed';
+  if (net <= -2) return 'nerfed';
+  if (rework >= 3) return 'reworked';
+  return 'mixed';
+}
+
+const tagAll = (lines, tag) => lines.map((l) => ({ ...l, layer: tag }));
+const byKey = (list, key) => new Map(list.map((x) => [key(x), x]));
+
+function mergeSections(base, layer, tag) {
+  const out = base.map((s) => ({ ...s, lines: [...s.lines] }));
+  const idx = byKey(out, (s) => s.title);
+  for (const s of layer) {
+    const hit = idx.get(s.title);
+    if (hit) hit.lines.push(...tagAll(s.lines, tag));
+    else {
+      const n = { ...s, lines: tagAll(s.lines, tag) };
+      out.push(n);
+      idx.set(n.title, n);
+    }
+  }
+  return out;
+}
+
+function mergeEntries(base, layer, tag, key) {
+  const out = base.map((e) => ({ ...e, lines: [...e.lines] }));
+  const idx = byKey(out, key);
+  for (const e of layer) {
+    const hit = idx.get(key(e));
+    if (hit) hit.lines.push(...tagAll(e.lines, tag));
+    else out.push({ ...e, lines: tagAll(e.lines, tag) });
+  }
+  for (const e of out) if (e.summary) e.summary = summarise(e.lines);
+  return out;
+}
+
+/**
+ * Lay a follow-up patch (7.42a) on its base (7.42). Pure: neither input is mutated.
+ * Every follow-up line is appended AFTER the base lines of the same hero / ability / item / section,
+ * copied verbatim and tagged `layer: tag`. Entries the base never touched (e.g. an ability that only
+ * 7.42a changed) are added at the end. Summaries are recomputed over base + layer.
+ */
+export function mergeLayer(base, layer, tag) {
+  const heroes = base.heroes.map((h) => ({ ...h, notes: [...h.notes], talents: [...h.talents], abilities: h.abilities.map((a) => ({ ...a, lines: [...a.lines] })) }));
+  const hIdx = byKey(heroes, (h) => h.id);
+  for (const lh of layer.heroes) {
+    const hit = hIdx.get(lh.id);
+    if (!hit) {
+      heroes.push({ ...lh, notes: tagAll(lh.notes, tag), talents: tagAll(lh.talents, tag), abilities: lh.abilities.map((a) => ({ ...a, lines: tagAll(a.lines, tag) })) });
+      continue;
+    }
+    hit.notes.push(...tagAll(lh.notes, tag));
+    hit.talents.push(...tagAll(lh.talents, tag));
+    const aIdx = byKey(hit.abilities, (a) => a.id);
+    for (const la of lh.abilities) {
+      const ab = aIdx.get(la.id);
+      if (ab) ab.lines.push(...tagAll(la.lines, tag));
+      else hit.abilities.push({ ...la, lines: tagAll(la.lines, tag) });
+    }
+  }
+  for (const h of heroes) h.summary = summarise(heroLines(h));
+  heroes.sort((a, b) => a.name.localeCompare(b.name));
+  const id = (x) => x.id;
+  return {
+    ...base,
+    general: mergeSections(base.general, layer.general, tag),
+    heroes,
+    items: mergeEntries(base.items, layer.items, tag, id),
+    neutral_items: {
+      sections: mergeSections(base.neutral_items.sections, layer.neutral_items.sections, tag),
+      items: mergeEntries(base.neutral_items.items, layer.neutral_items.items, tag, id),
+    },
+    neutral_creeps: {
+      sections: mergeSections(base.neutral_creeps.sections, layer.neutral_creeps.sections, tag),
+      creeps: mergeEntries(base.neutral_creeps.creeps, layer.neutral_creeps.creeps, tag, (c) => c.shortName),
+    },
+  };
+}
+
+/** Entry and line counts of a follow-up patch's own data. */
+export function layerCounts(layer) {
+  const n = (ls) => ls.filter((l) => !l.heading).length;
+  const sec = (ss) => ss.reduce((t, s) => t + n(s.lines), 0);
+  const ent = (es) => es.reduce((t, e) => t + n(e.lines), 0);
+  return {
+    general: layer.general.length,
+    heroes: layer.heroes.length,
+    items: layer.items.length,
+    neutralItems: layer.neutral_items.items.length + layer.neutral_items.sections.length,
+    neutralCreeps: layer.neutral_creeps.creeps.length + layer.neutral_creeps.sections.length,
+    lines:
+      sec(layer.general) + layer.heroes.reduce((t, h) => t + n(heroLines(h)), 0) + ent(layer.items) +
+      sec(layer.neutral_items.sections) + ent(layer.neutral_items.items) +
+      sec(layer.neutral_creeps.sections) + ent(layer.neutral_creeps.creeps),
+  };
 }

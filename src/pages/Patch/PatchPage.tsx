@@ -1,13 +1,15 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { Patch } from '../../data/patches';
+import { PATCH_BASE } from '../../data/patches/meta';
 import Heroes from './Heroes';
 import { Biggest, General, Items, NeutralCreeps, NeutralItems } from './Lists';
+import Layer from './Layer';
 import Overview from './Overview';
 import { isTabId, normQuery, tabCounts, TABS, type TabId } from './patchSearch';
 import styles from './Patch.module.css';
 
-const VERSION = '7.42';
+const VERSION = PATCH_BASE;
 
 function formatDate(ts: number): string {
   return new Date(ts * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -33,6 +35,7 @@ export default function PatchPage() {
   const rawTab = params.get('tab');
   const tab: TabId = isTabId(rawTab) ? rawTab : 'overview';
   const q = normQuery(useDeferredValue(text));
+  const follow = patch?.followUps[patch.followUps.length - 1] ?? null;
 
   const writeParams = useCallback((nextTab: TabId, nextText: string, replace: boolean) => {
     const p = new URLSearchParams();
@@ -93,9 +96,10 @@ export default function PatchPage() {
   return (
     <div className={styles.page}>
       <header className={`container ${styles.head}`}>
-        <h1 className={styles.title}>Patch {VERSION}</h1>
+        <h1 className={styles.title}>Patch {VERSION}{follow && <> + {follow.version}</>}</h1>
         <p className={styles.lede}>
-          Dota 2 gameplay patch{patch ? `, released ${formatDate(patch.timestamp)}` : ''}. Every change, filterable and searchable. Numbers are Valve&apos;s own.
+          Dota 2 gameplay patch{patch ? `, released ${formatDate(patch.timestamp)}` : ''}
+          {follow ? `, with ${follow.version} on ${formatDate(follow.timestamp)}` : ''}. Every change, filterable and searchable. Numbers are Valve&apos;s own.
         </p>
       </header>
 
@@ -159,7 +163,8 @@ export default function PatchPage() {
                   ))}
                 </p>
               )}
-              {tab === 'overview' && <Overview patch={patch} q={q} goTab={selectTab} />}
+              {tab === 'overview' && <Overview patch={patch} q={q} goTab={selectTab} date={follow ? formatDate(follow.timestamp) : ''} />}
+              {tab === '742a' && <Layer patch={patch} q={q} date={follow ? formatDate(follow.timestamp) : ''} />}
               {tab === 'general' && <General patch={patch} q={q} />}
               {tab === 'heroes' && <Heroes patch={patch} q={q} />}
               {tab === 'items' && <Items patch={patch} q={q} />}

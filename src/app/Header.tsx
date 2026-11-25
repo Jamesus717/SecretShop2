@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { PATCH_LATEST, PATCH_PATH } from '../data/patches/meta';
 import { SPONSORS } from '../data/sponsors';
 import { useAuth } from '../lib/authContext';
 import { applyTheme, getTheme, type Theme } from '../lib/theme';
@@ -15,7 +16,7 @@ const NAV: NavItem[] = [
     { to: '/dota/secretleague/season-1', label: 'Season 1 archive' },
     { to: '/dota/lazy-league', label: 'Lazy League' },
   ] },
-  { to: '/patch/7.42', label: 'Patch 7.42' },
+  { to: PATCH_PATH, label: `Patch ${PATCH_LATEST}` },
   { to: '/deadlock', label: 'Deadlock' },
   { to: '/cs2', label: 'CS2' },
   { to: '/minecraft', label: 'Minecraft', children: [

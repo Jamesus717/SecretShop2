@@ -28,6 +28,9 @@ export const SEASON_PAGES_VISIBLE = false;
 /** Ko-fi page for donations. null = section shows "link coming soon". */
 export const KOFI_URL: string | null = 'https://ko-fi.com/secretleague';
 
+/** Set this to FriGuys' site URL when it exists. While null, their logo and card are plain (no link). */
+export const FRIGUYS_URL: string | null = null;
+
 export const DISCORD_URL = 'https://discord.gg/FvPF55KkYY';
 export const CONTACT_EMAIL = 'secretleaguedota@gmail.com';
 

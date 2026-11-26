@@ -2,7 +2,7 @@
 # `wrangler pages dev`. Without it, the /api/imprint/* endpoints — and so the
 # Standings page — return a 500 explaining IMPRINT_API_KEY is missing; the
 # rest of the site works fine without it.
-IMPRINT_API_KEY=lololol
+IMPRINT_API_KEY=your-imprint-key-here
 # Optional — defaults to 19942 (see functions/api/imprint/[[route]].js) if unset.
 # IMPRINT_LEAGUE_ID=19942
 

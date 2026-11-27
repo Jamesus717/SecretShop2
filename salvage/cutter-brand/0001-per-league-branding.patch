@@ -1,0 +1,258 @@
+From 1079b13bae164692fe6ab9a69b0ded50f08b7da6 Mon Sep 17 00:00:00 2001
+From: James <james2.burt@live.uwe.ac.uk>
+Date: Sun, 18 Oct 2026 15:11:38 +0100
+Subject: [PATCH] Highlight cutter: per-league branding from the data folder
+
+A data folder's config.json can now say whose videos these are:
+{ "brand": { name, site, logo, hashtags, about } }. The name, site and
+logo go into the overlays and cards, the post title/caption and
+YouTube fallback title use it, and the Post tab's default hashtags and
+remembered settings are per league. No brand block = SecretLeague,
+unchanged. Team crests stay SecretLeague-only (they come from the site).
+
+So a second league is a second data folder, not a fork.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ tools/highlight-cutter/README.md        | 14 ++++++++++++
+ tools/highlight-cutter/app.js           | 29 +++++++++++++++++++------
+ tools/highlight-cutter/lib/postcopy.mjs |  7 +++---
+ tools/highlight-cutter/lib/social.mjs   |  4 ++--
+ tools/highlight-cutter/lib/util.mjs     | 16 ++++++++++++++
+ tools/highlight-cutter/serve.mjs        | 12 +++++++---
+ 6 files changed, 67 insertions(+), 15 deletions(-)
+
+diff --git a/tools/highlight-cutter/README.md b/tools/highlight-cutter/README.md
+index 0ea4bab..87c2a04 100644
+--- a/tools/highlight-cutter/README.md
++++ b/tools/highlight-cutter/README.md
+@@ -30,6 +30,20 @@ Everything big goes in **`D:\Videos\SecretShop`**, not in the repo:
+ 
+ To use another folder, run `launch.bat "E:\Somewhere"` (or set `HC_DATA`).
+ 
++### Another league
++Each data folder is one league: its own series, renders, Buffer key and look. For another league, make a
++new folder, put its logo in it as a PNG, and add a `brand` block to that folder's `config.json`:
++
++```json
++{ "brand": { "name": "Some League", "site": "someleague.gg", "logo": "logo.png",
++             "hashtags": "#dota2 #someleague", "about": "Some League: weekly EU Dota 2 cups." } }
++```
++
++Then `launch.bat "E:\SomeLeague"`. The name goes in the overlays (`{league}`), titles and captions; the site
++under the footer; the logo at the top; `hashtags` is the Post tab's default. Only `name` is needed. Without
++a `brand` block it's SecretLeague. Team crests come from the SecretShop site, so other leagues have none
++for now.
++
+ ### Deleting downloads
+ - One file: press **Delete** next to it under **Videos**. If any series use that video, it then asks
+   whether to delete those too. Cancel keeps them, e.g. to download the video again and carry on.
+diff --git a/tools/highlight-cutter/app.js b/tools/highlight-cutter/app.js
+index 8c18d2a..a575f24 100644
+--- a/tools/highlight-cutter/app.js
++++ b/tools/highlight-cutter/app.js
+@@ -6,8 +6,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
+ const clock = (s) => { const n = Math.round(Math.abs(s)); return `${s < 0 ? '-' : ''}${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
+ const hms = (s) => { s = Math.round(s); const h = Math.floor(s / 3600); return h ? `${h}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : clock(s); };
+ const gb = (n) => (n > 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.round(n / 1e6)} MB`);
+-const LEAGUE = 'SecretLeague';
+-const SITE = 'secretshopdota.co.uk';
++// Whose videos these are: the data folder's brand (brand() in lib/util.mjs),
++// filled in from /api/state on load. SecretLeague until then.
++let LEAGUE = 'SecretLeague';
++let SITE = 'secretshopdota.co.uk';
+ 
+ async function api(path, opts = {}) {
+   const res = await fetch(`/api/${path}`, {
+@@ -44,6 +46,11 @@ function watch(job, el, onDone) {
+ 
+ async function loadState() {
+   state = await api('state');
++  if (state.brand && state.brand.name !== LEAGUE) {
++    LEAGUE = state.brand.name; SITE = state.brand.site || '';
++    logo.src = '/api/brand/logo';
++    document.title = `Highlight Cutter · ${LEAGUE}`;
++  }
+   $('#dataDir').textContent = state.data;
+   $('#projects').innerHTML = state.projects.length
+     ? state.projects.map((p) => `<div class="list-item ${cur?.project.id === p.id ? 'on' : ''}" data-id="${esc(p.id)}"><span>${esc(p.title)}</span><small>${p.missing ? `<span class="badge warn" title="${p.missing === p.sources.length ? 'Its videos have' : 'One of its videos has'} been deleted">video gone</span> ` : ''}${p.toRecord ? `<span class="badge warn" title="Not cast live: record ${p.toRecord === 1 ? 'this game' : 'these games'} from the replay in Dota">${p.toRecord} to record</span> ` : ''}${p.games} game${p.games === 1 ? '' : 's'}</small></div>`).join('')
+@@ -645,6 +652,8 @@ let teamDir = null;
+ function teamData() {
+   teamDir ??= (async () => {
+     try {
++      // Crests come from the SecretShop site, so only for SecretLeague.
++      if (state?.brand && !state.brand.crestsFromSite) throw new Error(`no crest source for ${LEAGUE}`);
+       const [{ supabaseClient }, tl] = await Promise.all([import('/js/supabase.js'), import('/js/teamlogo.js')]);
+       const { data, error } = await supabaseClient.from('team_logos').select('team_name, name_key, logo_url').order('updated_at', { ascending: true });
+       if (error) throw error;
+@@ -1108,7 +1117,7 @@ async function openClip(path, at = null) {
+           <div class="stack">
+             <label class="stack-label">Small line <input type="text" id="tTop" value="${esc(s.top)}" placeholder="e.g. Slob Team vs N-stitution"></label>
+             <label class="stack-label">Big line <input type="text" id="tTitle" value="${esc(s.title)}" placeholder="e.g. Clutch Chrono"></label>
+-            <label class="stack-label">Footer <input type="text" id="tFoot" value="${esc(s.foot)}" placeholder="SECRETLEAGUE"></label>
++            <label class="stack-label">Footer <input type="text" id="tFoot" value="${esc(s.foot)}" placeholder="${esc(LEAGUE.toUpperCase())}"></label>
+             <div class="row">
+               <label class="stack-label" style="flex:1">Team A <input type="text" id="tTeamA" list="clipTeams" value="${esc(s.teamA)}" placeholder="for {teamA} and its crest"></label>
+               <label class="stack-label" style="flex:1">Team B <input type="text" id="tTeamB" list="clipTeams" value="${esc(s.teamB)}" placeholder="for {teamB} and its crest"></label>
+@@ -1402,11 +1411,11 @@ async function openBannerEditor({ name, teams = [], division, back, sample } = {
+             <label class="stack-label">Big line <input type="text" id="bTitle"></label>
+             <label class="stack-label">Footer <input type="text" id="bFoot"></label>
+           </div>
+-          <p class="note">Placeholders: <b>{teamA}</b> <b>{teamB}</b> the teams, <b>{moment}</b> the moment and <b>{game}</b> its game (series Shorts), <b>{league}</b> SECRETLEAGUE, <b>{division}</b> e.g. Upper Division. The website address is always under the footer. A blank big line on a series thumbnail uses the moment.</p>
++          <p class="note">Placeholders: <b>{teamA}</b> <b>{teamB}</b> the teams, <b>{moment}</b> the moment and <b>{game}</b> its game (series Shorts), <b>{league}</b> ${esc(LEAGUE.toUpperCase())}, <b>{division}</b> e.g. Upper Division. The website address is always under the footer. A blank big line on a series thumbnail uses the moment.</p>
+         </div>
+         <div class="card">
+           <h2>Logos</h2>
+-          <label class="row"><input type="checkbox" id="bLeague"> SecretLeague logo at the top</label>
++          <label class="row"><input type="checkbox" id="bLeague"> ${esc(LEAGUE)} logo at the top</label>
+           <label class="row" style="margin-top:6px"><input type="checkbox" id="bDivision"> Division badge under the header (each series and clip says which division)</label>
+           <div class="stack" id="bCrests" style="margin-top:8px">
+             ${Object.entries(CREST_SPOTS).map(([k, l]) => `<label class="row"><input type="radio" name="bCrest" value="${k}"> ${l}</label>`).join('')}
+@@ -1524,7 +1533,13 @@ async function openBannerEditor({ name, teams = [], division, back, sample } = {
+ 
+ const SERVICE = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube Shorts' };
+ const post = { picked: [], sound: 'app', cover: {} }; // picked: paths, in order; cover: path -> ms
+-const remember = (k, v) => { try { if (v === undefined) return localStorage.getItem(`hc-post:${k}`); localStorage.setItem(`hc-post:${k}`, v); } catch {} return null; };
++// Per league, so another league's data folder on this PC doesn't inherit
++// SecretLeague's hashtags and channels (SecretLeague keeps its original keys).
++const remember = (k, v) => {
++  const key = `hc-post:${LEAGUE === 'SecretLeague' ? '' : `${LEAGUE}:`}${k}`;
++  try { if (v === undefined) return localStorage.getItem(key); localStorage.setItem(key, v); } catch {}
++  return null;
++};
+ const isImage = (p) => /\.(jpe?g|png|webp)$/i.test(p);
+ const mediaUrl = (p) => `/api/video?path=${encodeURIComponent(p)}`;
+ 
+@@ -1649,7 +1664,7 @@ function showCompose() {
+       : '<p class="muted">Pick a video, or up to ten photos, from the left.</p>'}
+     <div class="stack" style="margin-top:10px">
+       <label class="stack-label">Caption <textarea id="pCaption" rows="4" placeholder="What happened. Hashtags go below.">${esc(post.caption || '')}</textarea></label>
+-      <label class="stack-label">Hashtags <input type="text" id="pTags" value="${esc(remember('tags') ?? '#dota2 #secretleague #dota')}"></label>
++      <label class="stack-label">Hashtags <input type="text" id="pTags" value="${esc(remember('tags') ?? state?.brand?.hashtags ?? '#dota2 #secretleague #dota')}"></label>
+       <label class="stack-label">Title <small>YouTube (needed) and TikTok photo posts. Blank uses the caption's first line.</small><input type="text" id="pTitle" maxlength="100" value="${esc(post.title || '')}"></label>
+       <div><div class="stack-label">Post to</div>
+         <div class="row" id="pChannels">${chans.map((c) => `<label class="chip"><input type="checkbox" value="${esc(c.id)}" data-service="${c.service}" ${on(c) ? 'checked' : ''}> ${esc(SERVICE[c.service])} <small>${esc(c.displayName || c.name)}</small></label>`).join('') || '<small class="err">No TikTok, Instagram or YouTube channels connected in Buffer.</small>'}</div>
+diff --git a/tools/highlight-cutter/lib/postcopy.mjs b/tools/highlight-cutter/lib/postcopy.mjs
+index 4311ec5..1c769b9 100644
+--- a/tools/highlight-cutter/lib/postcopy.mjs
++++ b/tools/highlight-cutter/lib/postcopy.mjs
+@@ -43,19 +43,20 @@ function headline(label) {
+   return [loud, ...tags].join(' + ');
+ }
+ 
+-export function shortCopy(project, { gi, game, m }) {
++// b: the league's brand (brand() in util.mjs).
++export function shortCopy(project, { gi, game, m }, b = { name: 'SecretLeague', about: 'SecretLeague: the UK community Dota 2 league.' }) {
+   const teams = [game.radiant, game.dire].filter(Boolean);
+   const vs = teams.length === 2 ? `${teams[0]} vs ${teams[1]}` : teams[0] || '';
+   const division = DIVISIONS[project.settings?.division ?? guessDivision(project.title || '')] || '';
+   const what = headline(m.label);
+-  const parts = [what, vs, 'SecretLeague Dota 2'].filter(Boolean);
++  const parts = [what, vs, /dota/i.test(b.name) ? b.name : `${b.name} Dota 2`].filter(Boolean);
+   let title = `${parts.join(' | ')} #Shorts`;
+   // Too long: drop the league name, then shorten the moment.
+   if (title.length > TITLE_MAX) title = `${[what, vs].filter(Boolean).join(' | ')} #Shorts`;
+   if (title.length > TITLE_MAX) title = `${what.slice(0, TITLE_MAX - vs.length - 14).trim()}… | ${vs} #Shorts`;
+   const caption = [
+     `${what} in game ${gi + 1}${vs ? ` of ${vs}` : ''}${division ? ` (${division})` : ''}.`,
+-    'SecretLeague: the UK community Dota 2 league. Full series highlights on our YouTube.',
++    `${b.about} Full series highlights on our YouTube.`,
+   ].join('\n');
+   return { title, caption };
+ }
+diff --git a/tools/highlight-cutter/lib/social.mjs b/tools/highlight-cutter/lib/social.mjs
+index 2aa0190..912e75b 100644
+--- a/tools/highlight-cutter/lib/social.mjs
++++ b/tools/highlight-cutter/lib/social.mjs
+@@ -19,7 +19,7 @@ import { stat, readdir, mkdir } from 'node:fs/promises';
+ import { createHash, createHmac } from 'node:crypto';
+ import https from 'node:https';
+ import { join, basename, extname } from 'node:path';
+-import { DATA, CACHE, POSTING, MUSIC, FFMPEG, enc, run, readJSON, writeJSON } from './util.mjs';
++import { DATA, CACHE, POSTING, MUSIC, FFMPEG, enc, run, readJSON, writeJSON, brand } from './util.mjs';
+ 
+ const API = 'https://api.buffer.com';
+ export const SERVICES = ['tiktok', 'instagram', 'youtube'];
+@@ -238,7 +238,7 @@ export async function publish(opts, update) {
+     }
+     if (c.service === 'tiktok' && title) input.metadata.tiktok = { title: title.slice(0, 90) };
+     if (c.service === 'youtube') {
+-      input.metadata.youtube = { title: (title || caption.split('\n')[0] || 'SecretLeague').slice(0, 100), privacy: 'public', categoryId: '20', madeForKids: false, notifySubscribers: true };
++      input.metadata.youtube = { title: (title || caption.split('\n')[0] || (await brand()).name).slice(0, 100), privacy: 'public', categoryId: '20', madeForKids: false, notifySubscribers: true };
+     }
+     try {
+       const post = await createPost(input);
+diff --git a/tools/highlight-cutter/lib/util.mjs b/tools/highlight-cutter/lib/util.mjs
+index 149bae7..f5453b2 100644
+--- a/tools/highlight-cutter/lib/util.mjs
++++ b/tools/highlight-cutter/lib/util.mjs
+@@ -18,6 +18,22 @@ export const ASSETS = join(DATA, 'assets');     // cards uploaded/drawn in the p
+ export const POSTING = join(DATA, 'posting');   // photos/videos dragged into the Post tab, and videos made from photos
+ export const MUSIC = join(DATA, 'music');       // tracks you're allowed to use, for photo posts that get our own sound
+ 
++// Whose videos these are. Everything else already lives in the data folder, so a
++// second league is a second folder (HC_DATA / launch.bat "<folder>") whose
++// config.json says who it is:
++//   { "brand": { "name": "Some League", "site": "someleague.gg", "logo": "logo.png",
++//                "hashtags": "#dota2 #someleague", "about": "Some League: weekly EU Dota 2 cups." } }
++// logo is a PNG in that data folder. Without a brand block it's SecretLeague,
++// as before. Team crests come from the SecretShop site only for SecretLeague.
++const SECRETLEAGUE = { name: 'SecretLeague', site: 'secretshopdota.co.uk', logo: null, hashtags: '#dota2 #secretleague #dota',
++  about: 'SecretLeague: the UK community Dota 2 league.', crestsFromSite: true };
++export async function brand() {
++  const b = (await readJSON(join(DATA, 'config.json'), {})).brand;
++  if (!b?.name) return SECRETLEAGUE;
++  const tag = `#${String(b.name).toLowerCase().replace(/[^a-z0-9]/g, '')}`;
++  return { site: '', logo: null, hashtags: `#dota2 ${tag} #dota`, about: `${b.name}.`, ...b, crestsFromSite: false };
++}
++
+ export const FFMPEG = process.env.FFMPEG || 'ffmpeg';
+ export const FFPROBE = process.env.FFPROBE || 'ffprobe';
+ export const YTDLP = process.env.YTDLP || 'yt-dlp';
+diff --git a/tools/highlight-cutter/serve.mjs b/tools/highlight-cutter/serve.mjs
+index 46e1620..3fa6bed 100644
+--- a/tools/highlight-cutter/serve.mjs
++++ b/tools/highlight-cutter/serve.mjs
+@@ -12,7 +12,7 @@ import { createReadStream, createWriteStream } from 'node:fs';
+ import { stat, readdir, mkdir, writeFile, unlink, readFile } from 'node:fs/promises';
+ import { join, normalize, extname, sep, basename, resolve } from 'node:path';
+ import { spawn } from 'node:child_process';
+-import { HERE, DATA, MEDIA, OUT, ASSETS, PROJECTS, CACHE, POSTING, MUSIC, YTDLP, run, probe, readJSON, writeJSON, startJob, getJob, listJobs, probeEncoder, enc } from './lib/util.mjs';
++import { HERE, DATA, MEDIA, OUT, ASSETS, PROJECTS, CACHE, POSTING, MUSIC, YTDLP, run, probe, readJSON, writeJSON, startJob, getJob, listJobs, probeEncoder, enc, brand } from './lib/util.mjs';
+ import { cutSegment, thumbnail, posterFrames, concat, cleanup, POSTER_SEC } from './lib/render.mjs';
+ import { getScan, scanSource, summarize, loadGame, locate, planGame, planLong, renderLong, renderShorts } from './lib/pipeline.mjs';
+ import { fmtClock } from './lib/moments.mjs';
+@@ -246,7 +246,7 @@ async function api(req, res, url) {
+   let r;
+ 
+   if (path === 'state') {
+-    return send(res, 200, { data: DATA, encoder: enc.video[1], projects: await listProjects(), media: await listMedia(), jobs: listJobs(), dota: await netconStatus(), whisper: await whisperModel() });
++    return send(res, 200, { data: DATA, brand: await brand(), encoder: enc.video[1], projects: await listProjects(), media: await listMedia(), jobs: listJobs(), dota: await netconStatus(), whisper: await whisperModel() });
+   }
+   if (path === 'project' && req.method === 'POST') {
+     // games/settings come from "From the schedule" (the page reads the sheet and the site's match cache).
+@@ -328,6 +328,12 @@ async function api(req, res, url) {
+     await writeFile(join(ASSETS, name), buf);
+     return send(res, 200, { name });
+   }
++  // The league's logo: the brand's PNG in the data folder, else the SecretLeague one.
++  if (path === 'brand/logo') {
++    const b = await brand();
++    if (!b.logo) { res.writeHead(302, { location: '/assets/logo.png', 'cache-control': 'no-store' }); return res.end(); }
++    return streamFile(req, res, join(DATA, basename(b.logo))).catch(() => send(res, 404, { error: 'missing' }));
++  }
+   if ((r = m(/^asset\/([\w.-]+\.png)$/))) {
+     const f = join(ASSETS, r[1]);
+     return streamFile(req, res, f).catch(() => send(res, 404, { error: 'missing' }));
+@@ -429,7 +435,7 @@ async function api(req, res, url) {
+     if (!key || !/^[a-z0-9-]+$/.test(key.projectId)) return send(res, 200, null);
+     const p = await loadProject(key.projectId).catch(() => null);
+     const hit = p && findMoment(p, key.file);
+-    return send(res, 200, hit ? shortCopy(p, hit) : null);
++    return send(res, 200, hit ? shortCopy(p, hit, await brand()) : null);
+   }
+   if (path === 'posting/media' && req.method === 'DELETE') {
+     const { file } = await json(req);
+-- 
+2.35.1.windows.2
+

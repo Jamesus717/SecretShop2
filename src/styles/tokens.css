@@ -12,6 +12,8 @@
   --surface-2: #1b2a20;
   --hairline: rgba(255, 255, 255, 0.1);
   --hairline-strong: rgba(255, 255, 255, 0.2);
+  /* Partner logos are light-on-dark art: they always sit on this dark plate, in both themes. */
+  --logo-plate: #0d1322;
 
   /* Ink */
   --text: #eef1f8;

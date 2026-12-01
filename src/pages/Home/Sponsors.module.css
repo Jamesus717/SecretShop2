@@ -1,5 +1,5 @@
 /* Sponsor art is light-on-dark, so it always sits on a dark plate. */
-.plate { background: #0d1322; border: 1px solid var(--hairline); padding: 22px 0; }
+.plate { background: var(--logo-plate); border: 1px solid var(--hairline); padding: 22px 0; }
 .logo { display: block; flex: none; }
 .logo img { height: 56px; width: auto; max-width: 220px; object-fit: contain; opacity: 0.9; transition: opacity 160ms var(--ease); }
 .logo:hover img { opacity: 1; }

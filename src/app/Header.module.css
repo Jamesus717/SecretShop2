@@ -40,10 +40,11 @@
 .dropOn { color: var(--gold-text); }
 
 .right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.sponsors { display: none; align-items: center; gap: 14px; padding-right: 10px; margin-right: 2px; border-right: 1px solid var(--hairline); }
-.sponsors a, .sponsors span { display: block; opacity: 0.75; transition: opacity 160ms var(--ease); }
-.sponsors a:hover { opacity: 1; }
-.sponsors img { height: 24px; width: auto; max-width: 72px; object-fit: contain; }
+.sponsors { display: none; align-items: center; gap: 8px; padding-right: 10px; margin-right: 2px; border-right: 1px solid var(--hairline); }
+/* Logo art is light-on-dark, so each icon gets a dark plate: visible on the light theme's pale header too. */
+.sponsors a, .sponsors span, .sheetSponsors a, .sheetSponsors span { display: block; padding: 4px 6px; background: var(--logo-plate); border: 1px solid var(--hairline); border-radius: var(--radius); line-height: 0; }
+.sponsors a:hover, .sheetSponsors a:hover { border-color: var(--gold-text); }
+.sponsors img { display: block; height: 24px; width: auto; max-width: 72px; object-fit: contain; }
 
 .iconBtn { display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: var(--text); border: 1px solid var(--hairline); border-radius: var(--radius); cursor: pointer; transition: border-color 160ms var(--ease); }
 .iconBtn:hover { border-color: var(--gold-text); }
@@ -78,8 +79,8 @@
 .sheetAuth > * { width: 100%; }
 .sheetAuth .login, .sheetAuth .accountBtn { width: 100%; justify-content: center; }
 .sheetAuth .menu { position: static; box-shadow: none; margin-top: 8px; }
-.sheetSponsors { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
-.sheetSponsors img { height: 32px; width: auto; max-width: 110px; object-fit: contain; }
+.sheetSponsors { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.sheetSponsors img { display: block; height: 32px; width: auto; max-width: 110px; object-fit: contain; }
 
 /* 6 top-level links need ~1200px; below that the burger menu is used. */
 @media (min-width: 1200px) {
@@ -93,7 +94,8 @@
   .link { padding: 10px 10px; font-size: 1.125rem; }
   .link::after { left: 10px; right: 10px; }
 }
-@media (min-width: 1480px) {
+/* Partner logo tiles need the extra room; below this they live in the burger sheet only. */
+@media (min-width: 1640px) {
   .sponsors { display: flex; }
 }
 .authDesktop { white-space: nowrap; }

@@ -32,6 +32,9 @@ export const KOFI_URL: string | null = 'https://ko-fi.com/secretleague';
 // 2026-11-26: temporary Cloudflare quick-tunnel demo. Swap for Falcus's real domain when he has one.
 export const FRIGUYS_URL: string | null = 'https://price-love-christmas-there.trycloudflare.com';
 
+/** Lazy League's own Discord: the home banner links here. */
+export const LAZY_LEAGUE_DISCORD_URL = 'https://discord.gg/y4YkWdyRVS';
+
 export const DISCORD_URL = 'https://discord.gg/FvPF55KkYY';
 export const CONTACT_EMAIL = 'secretleaguedota@gmail.com';
 

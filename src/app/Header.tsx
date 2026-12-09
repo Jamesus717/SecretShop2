@@ -18,7 +18,6 @@ const NAV: NavItem[] = [
   ] },
   { to: PATCH_PATH, label: `Patch ${PATCH_LATEST}` },
   { to: '/deadlock', label: 'Deadlock' },
-  { to: '/cs2', label: 'CS2' },
   { to: '/minecraft', label: 'Minecraft', children: [
     { to: '/minecraft', label: 'Rules & Info', end: true },
     { to: '/minecraft/gallery', label: 'Gallery' },

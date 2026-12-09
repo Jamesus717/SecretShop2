@@ -18,7 +18,6 @@ const DotaPage = lazy(() => import('../pages/Dota/DotaPage'));
 const LazyLeaguePage = lazy(() => import('../pages/Dota/LazyLeaguePage'));
 const LazyLeagueRulesPage = lazy(() => import('../pages/Dota/LazyLeagueRulesPage'));
 const DeadlockPage = lazy(() => import('../pages/Deadlock/DeadlockPage'));
-const CS2Page = lazy(() => import('../pages/CS2/CS2Page'));
 const PrivacyPage = lazy(() => import('../pages/Privacy/PrivacyPage'));
 const MinecraftPage = lazy(() => import('../pages/Minecraft/MinecraftPage'));
 const ArchiveOverviewPage = lazy(() => import('../pages/Archive/ArchiveOverviewPage'));
@@ -63,7 +62,6 @@ export const routeTable: RouteDef[] = [
   { path: PATCH_LATEST_SHORT_PATH, redirect: PATCH_LATEST_PATH },
   { path: PATCH_PATH, Component: PatchPage, title: 'Patch 7.42 + 7.42a' },
   { path: '/deadlock', Component: DeadlockPage, title: 'Deadlock' },
-  { path: '/cs2', Component: CS2Page, title: 'CS2' },
   { path: '/minecraft', Component: MinecraftPage, title: 'Minecraft server' },
   { path: '/minecraft/gallery', Component: GalleryPage, title: 'Minecraft gallery' },
   { path: '/news', Component: NewsPage, title: 'News' },

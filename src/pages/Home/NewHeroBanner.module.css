@@ -1,0 +1,43 @@
+.banner { background: var(--bg-raise); border-block: 1px solid var(--gold-text); }
+.inner { display: grid; gap: 24px; padding-block: clamp(28px, 5vw, 56px); }
+.kicker {
+  display: inline-block; margin: 0 0 14px; padding: 4px 12px;
+  background: var(--gold); color: var(--gold-ink); border-radius: var(--radius);
+  font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.headline {
+  margin: 0; color: var(--text);
+  font-size: clamp(3rem, 11vw, 7rem); line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.role {
+  margin: 14px 0 0; color: var(--gold-text);
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.375rem, 4vw, 2.25rem);
+  letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.05;
+}
+.date { margin: 8px 0 0; color: var(--text-muted); font-weight: 600; }
+
+.stats {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--surface); border: 1px solid var(--hairline-strong); border-top: 3px solid var(--moss);
+  border-radius: var(--radius);
+}
+.tag {
+  margin: 0; padding: 2px 10px; background: var(--gold); color: var(--gold-ink); border-radius: var(--radius);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.statsTitle {
+  margin: 0; color: var(--text);
+  font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase;
+}
+.statsText { margin: 0; color: var(--text-muted); max-width: 46ch; }
+.cta { gap: 8px; margin-top: 6px; width: 100%; min-height: 52px; padding-inline: 16px; text-align: center; }
+.note { margin: 0; color: var(--text-muted); font-size: 0.875rem; }
+
+@media (min-width: 560px) {
+  .cta { width: auto; padding-inline: 28px; }
+}
+@media (min-width: 960px) {
+  .inner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px); align-items: end; }
+}

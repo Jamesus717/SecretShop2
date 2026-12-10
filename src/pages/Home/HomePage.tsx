@@ -1,3 +1,4 @@
+import NewHeroBanner from './NewHeroBanner';
 import LazyBanner from './LazyBanner';
 import PatchBanner from './PatchBanner';
 import Hero from './Hero';
@@ -11,6 +12,7 @@ import Sponsors from './Sponsors';
 export default function HomePage() {
   return (
     <>
+      <NewHeroBanner />
       <LazyBanner />
       <PatchBanner />
       <Hero />

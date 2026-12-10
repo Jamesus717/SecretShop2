@@ -36,8 +36,9 @@ export const FRIGUYS_URL: string | null = 'https://price-love-christmas-there.tr
 export const LAZY_LEAGUE_DISCORD_URL = 'https://discord.gg/y4YkWdyRVS';
 
 export const DISCORD_URL = 'https://discord.gg/FvPF55KkYY';
-/** SecretStats: our Dota stats site (Bex & Bogg item builds). Swap for the hero page once it is live. */
+/** SecretStats: our Dota stats site, and its Bex & Bogg build page. */
 export const SECRETSTATS_URL = 'https://secretstats.co.uk/';
+export const SECRETSTATS_BEX_URL = 'https://secretstats.co.uk/heroes/bex-and-bogg/';
 export const CONTACT_EMAIL = 'secretleaguedota@gmail.com';
 
 export function signupsCloseDate(): Date {

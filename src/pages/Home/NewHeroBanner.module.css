@@ -41,3 +41,6 @@
 @media (min-width: 960px) {
   .inner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px); align-items: end; }
 }
+.statsTitle a { color: inherit; text-decoration: none; }
+.statsTitle a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.statsTitle a:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 3px; }

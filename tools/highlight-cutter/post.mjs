@@ -100,7 +100,7 @@ async function main() {
         } catch (e) {
           rows.push(row(c, { status: `failed: ${e.message}`, due_at: '' }));
           // Only queue-full wording stops the run; any other error (a caption too long, say) fails just this post.
-          if (/queue is full|queue limit|(scheduled )?posts? limit|too many (scheduled )?posts/i.test(e.message)) full = `${c.service}: ${e.message}`;
+          if (/queue is full|queue limit|scheduled posts? limit|too many scheduled posts/i.test(e.message)) full = `${c.service}: ${e.message}`;
         }
       }
       await B.writeLog(rows);

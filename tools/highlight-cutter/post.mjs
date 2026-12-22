@@ -85,12 +85,14 @@ async function main() {
     if (targets.length) {
       const at = targets.find((c) => B.waiting(done, c.id) >= B.QUEUE_MAX);
       if (mode === 'live' && at) { full = `${at.service} has ${B.QUEUE_MAX} posts waiting`; break; }
-      const dueAt = mode === 'live' ? when.next().value.toISOString() : '';
+      let dueAt = '';
       const row = (c, extra) => ({ at: new Date().toISOString(), file: s.file, service: c.service, channel_id: c.id, channel: c.name, mode, title: s.title, due_at: dueAt, ...extra });
       const rows = [];
       let asset = null;
       try { asset = await bf.upload(org, s.file); }
       catch (e) { for (const c of targets) rows.push(row(c, { status: `failed: ${e.message}`, due_at: '' })); }
+      // Take the slot only once the upload worked, so a failed file doesn't leave a gap.
+      if (asset && mode === 'live') dueAt = when.next().value.toISOString();
       if (asset) for (const c of targets) {
         try {
           const p = await bf.post(B.postInput(c, s, asset, { draft: mode !== 'live', dueAt }));

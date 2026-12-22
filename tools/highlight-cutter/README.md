@@ -358,5 +358,6 @@ node tools/highlight-cutter/post.mjs --sample --limit 1   # the sample run's Sho
 - **The log:** `<data>\night\posted.csv`, one row per Short per channel. A Short never goes to a channel twice (a draft counts). If one channel fails, the next run tries only that one. `posted-<date>.md` lists each run's posts.
 - **Buffer's free plan** allows 10 scheduled posts per channel at a time (`HC_BUFFER_MAX`). When a channel is full the rest wait for the next run, so a backlog drains over a few nights.
 - **Queue clips** are marked posted on the site only in live mode, once every channel has them. Drafts never mark anything.
+- **Size:** Buffer takes up to 100 MB in one upload, so Shorts are encoded at no more than 12 Mbit/s (`SHORT_CAP` in `lib/render.mjs`). A 59 s Short comes out at about 90 MB at most. A bigger file fails with a clear message and nothing gets posted.
 - `--only youtube` posts to one service, `--file <name>.mp4` posts one Short.
 - First time: `--dry-run`, then `--limit 1` (drafts), check them on all 3 channels in Buffer, then one `--live --limit 1`, then set `HC_POST=live` if the morning check isn't wanted any more.

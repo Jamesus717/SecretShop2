@@ -275,3 +275,10 @@ test('--only and --file pick one channel and one Short', { timeout: 60000 }, asy
     assert.match(buf.seen.posts[0].metadata.youtube.title, /^two/);
   } finally { buf.close(); done(); }
 });
+
+test('Shorts are capped so a 59 s Short fits in one Buffer upload', async () => {
+  const { SHORT_CAP } = await import('../lib/render.mjs');
+  const rate = SHORT_CAP[SHORT_CAP.indexOf('-maxrate') + 1];
+  const bits = parseFloat(rate) * 1e6 + 192e3; // video cap + AAC audio
+  assert.ok(bits * 59 / 8 < 100 * 1024 * 1024, `59 s at ${rate} is over 100 MB`);
+});

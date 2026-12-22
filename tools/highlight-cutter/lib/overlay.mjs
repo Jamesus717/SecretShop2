@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { mkdir, readdir, writeFile, rm, stat } from 'node:fs/promises';
 import { HERE, DATA, ASSETS, FFMPEG, run, readJSON } from './util.mjs';
 import { fgHeight } from './render.mjs';
+import { gameNo } from './postcopy.mjs';
 
 const LEAGUE = 'SecretLeague';
 const SITE = 'secretshopdota.co.uk';
@@ -163,7 +164,7 @@ export async function overlaysFor(p, { only } = {}) {
     const st = m.shortStyle || {};
     const b = { ...preset, ...Object.fromEntries(['top', 'title', 'foot', 'leagueLogo', 'crests', 'divisionBadge'].filter((x) => x in st).map((x) => [x, st[x]])) };
     const [teamA, teamB] = [st.teamA ?? g.radiant, st.teamB ?? g.dire];
-    const values = { teamA, teamB, moment: m.label.split(' · ')[0], game: gi + 1, division: st.division ?? p.settings?.division };
+    const values = { teamA, teamB, moment: m.label.split(' · ')[0], game: gameNo(p, gi), division: st.division ?? p.settings?.division };
     const crests = b.crests && b.crests !== 'off' ? await Promise.all([teamA, teamB].map((t) => findCrest(crestName(t)))) : [null, null];
     if (b.crests && b.crests !== 'off') [teamA, teamB].forEach((t, i) => { if (t && !crests[i]) missing.add(t); });
     const work = join(ASSETS, `_overlay-${p.id}`);

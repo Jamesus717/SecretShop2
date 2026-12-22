@@ -314,7 +314,7 @@ node tools/highlight-cutter/night.mjs mark-posted <clip id> <post url>
 ```
 
 - **Series** come from last night's games on the site (match cache + scheduling sheet, playoffs only), plus
-  `<data>\night\queue.json`: `{ "series": [{ "title": "A vs B - Upper Div", "vod": "<link or file>", "matchIds": ["9023460123"], "division": "upper", "bestOf": 3 }] }`.
+  `<data>\night\queue.json`: `{ "series": [{ "title": "A vs B - Upper Div", "vod": "<link or file>", "matchIds": ["9023460123"], "division": "upper", "bestOf": 3 }] }`. Add `"firstGame": 2` when the VOD starts at game 2 of the series, so the Shorts and report number the games right.
   The sheet's stream link only counts if it points at one video (Twitch `/videos/…`, YouTube watch/live). Without a VOD the series is reported and tried again tomorrow.
 - **Per series:** check OpenDota has parsed every game (if not, it asks for a parse and retries next night, giving up after 14 days) → download the VOD → scan → pick moments → draw overlays with ffmpeg (`lib/overlay.mjs`; any overlay the page already drew is used instead) → render each Short on its own, so one failure doesn't lose the rest.
 - **Queue clips:** approved clips are read from the site (`"clips": { "token": "…" }` in `config.json`, or `CLIPS_BOT_TOKEN`), rendered with the Community clip banner, and left for you. Portrait clips are refused (frame them by hand). Nothing is marked posted until you run `mark-posted`.

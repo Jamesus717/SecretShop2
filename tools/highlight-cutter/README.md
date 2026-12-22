@@ -323,7 +323,7 @@ node tools/highlight-cutter/night.mjs mark-posted <clip id> <post url>
 - **Safety:** `night.mjs` doesn't import the posting code, and refuses Buffer, R2 and any write except OpenDota's parse request.
 - **Schedule:** Windows Task Scheduler, daily 02:00, "wake the computer". `night-task.xml` is a ready template (edit the two `C:\PATH\TO\SecretShop2` paths, then `schtasks /Create /TN "SecretLeague night run" /XML night-task.xml`); it runs `night.bat`, which sets `HC_DATA` and logs to `<data folder>\night\last-run.log`. ffmpeg and yt-dlp must be on the PATH of the account the task runs as. Nothing registers it for you.
 - **Settings** can go in `tools/highlight-cutter/.env` (gitignored; copy `.env.example`). Keys and tokens only ever go there or in `<data>\config.json`, never in the repo: it's public.
-- **Tests:** `node --test "tools/highlight-cutter/test/*.test.mjs"` (or `npm test` in this folder; needs ffmpeg; generates its own tiny videos, no network). Not covered: real VOD download, Buffer/R2.
+- **Tests:** `node --test "tools/highlight-cutter/test/*.test.mjs"` (or `npm test` in this folder; needs ffmpeg; generates its own tiny videos, no network). Not covered: real VOD download, the real Buffer and R2 (`post.mjs` is tested against a fake Buffer).
 
 ### Trying it on one series (the sample)
 
@@ -338,3 +338,25 @@ node tools/highlight-cutter/night.mjs --sample
 - **Dry run:** no network and no VOD. It uses the mock match in `mock-data/opendota/` and lists the 3 Shorts it would make.
 - **Real run:** fetches the match from OpenDota → cuts `section` (seconds) out of `HC_SAMPLE_SOURCE` (the full VOD file, or a link, of which yt-dlp downloads only that part) → scans → picks moments → overlays → renders the Shorts → `.sample-data\night\night-2026-09-30.md`. The cut is about 1.4 GB and is refused over 2.2 GB. It's kept, so later runs go straight to the scan. Each run renders again (it clears the sample's state first).
 - Set `HC_WHISPER_MODEL` to a `ggml-*.bin` for captions. Nothing is posted: the Shorts wait in `.sample-data\output\` for a look.
+
+## Posting the night's Shorts (post.mjs)
+
+`post.mjs` sends the Shorts the night runs made to TikTok, Instagram Reels and YouTube Shorts through
+Buffer. It uses Buffer's own upload service, so it **doesn't need R2**. `night.bat` runs it after each night.
+
+```
+node tools/highlight-cutter/post.mjs --dry-run        # what would go out; sends nothing, needs no key
+node tools/highlight-cutter/post.mjs --limit 1        # 1 Short as DRAFTS on every channel (the default)
+node tools/highlight-cutter/post.mjs --live           # scheduled at the next free UK slots: goes public
+node tools/highlight-cutter/post.mjs --sample --limit 1   # the sample run's Shorts, from .sample-data
+```
+
+- **Key:** `BUFFER_API_KEY` in `.env` (Buffer → Settings → API; give it the post scopes plus **assets:write** and **assets:read**). A 403 on upload means those scopes are missing. No key = nothing sent, and the night still runs.
+- **Drafts or live:** `HC_POST` in `.env` is `drafts` (default: they wait in Buffer for a person to approve), `live` or `off`. `--live` / `--drafts` beat it for one run.
+- **What it posts:** every Short in `<data>\night\night-<date>.json` that came out right (not the `**CHECK**` ones), oldest night first. Titles and captions come from the report (`lib/postcopy.mjs`). YouTube gets the title + Gaming category; Instagram goes out as a Reel shared to the feed; TikTok and Instagram get the caption plus hashtags. The cover is the Short's first frame, its thumbnail.
+- **Slots (live):** 12:00, 17:00 and 20:00 UK time (`HC_POST_SLOTS` / `--slots`), the same slot on every channel, never under 20 minutes away, never a slot already taken.
+- **The log:** `<data>\night\posted.csv`, one row per Short per channel. A Short never goes to a channel twice (a draft counts). If one channel fails, the next run tries only that one. `posted-<date>.md` lists each run's posts.
+- **Buffer's free plan** allows 10 scheduled posts per channel at a time (`HC_BUFFER_MAX`). When a channel is full the rest wait for the next run, so a backlog drains over a few nights.
+- **Queue clips** are marked posted on the site only in live mode, once every channel has them. Drafts never mark anything.
+- `--only youtube` posts to one service, `--file <name>.mp4` posts one Short.
+- First time: `--dry-run`, then `--limit 1` (drafts), check them on all 3 channels in Buffer, then one `--live --limit 1`, then set `HC_POST=live` if the morning check isn't wanted any more.

@@ -254,6 +254,7 @@ test('the night script cannot reach the posting code', () => {
   const names = [...seen].map((f) => f.split(/[\\/]/).pop());
   assert.ok(names.includes('night.mjs') && names.includes('pipeline.mjs'));
   assert.ok(!names.includes('social.mjs'), 'night.mjs imports social.mjs');
+  assert.ok(!names.includes('buffer.mjs') && !names.includes('post.mjs'), 'night.mjs reaches the Buffer posting code');
   const src = readFileSync(join(CUTTER, 'lib', 'night.mjs'), 'utf8');
   assert.doesNotMatch(src, /markPosted/);
 });

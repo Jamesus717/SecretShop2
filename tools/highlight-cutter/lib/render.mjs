@@ -12,6 +12,10 @@ export const SIZES = { '16x9': [1920, 1080], '9x16': [1080, 1920] };
 const FADE = 0.25;
 const AUDIO = ['-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2'];
 const COMMON = ['-r', '60', '-pix_fmt', 'yuv420p', '-video_track_timescale', '60000'];
+// Shorts are capped at 12 Mbit/s (YouTube's 1080p60 rate), so a 59 s Short stays
+// near 90 MB: under the 100 MB that Buffer takes in one upload. Long-form is uncapped.
+export const SHORT_CAP = ['-maxrate', '12M', '-bufsize', '24M'];
+const video = (layout) => (layout === '9x16' ? [...enc.video, ...SHORT_CAP] : enc.video);
 // Every clip levelled to the same loudness, so a quiet build-up and a screaming
 // caster sit at one volume and nobody reaches for the volume button between
 // clips. -14 LUFS is what YouTube, TikTok and Instagram turn everything to
@@ -69,7 +73,7 @@ export async function cutSegment({ src, start, end, out, layout = '16x9', overla
   } else {
     graph = vertical(frame, pan, !!overlay, tail);
   }
-  args.push('-t', dur.toFixed(3), '-filter_complex', graph, '-map', '[v]', '-map', '0:a:0?', '-af', af, ...enc.video, ...COMMON, ...AUDIO, out);
+  args.push('-t', dur.toFixed(3), '-filter_complex', graph, '-map', '[v]', '-map', '0:a:0?', '-af', af, ...video(layout), ...COMMON, ...AUDIO, out);
   await run(FFMPEG, args, subs ? { cwd: subs.dir } : {});
   return out;
 }
@@ -80,7 +84,7 @@ export async function stillCard({ image, dur, out, layout = '16x9' }) {
   const vf = `scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=0x0b0f14,setsar=1,format=yuv420p,fade=t=in:st=0:d=${FADE},fade=t=out:st=${(dur - FADE).toFixed(3)}:d=${FADE}`;
   await run(FFMPEG, ['-y', '-hide_banner', '-v', 'error', '-loop', '1', '-framerate', '60', '-t', dur.toFixed(3), '-i', image,
     '-f', 'lavfi', '-t', dur.toFixed(3), '-i', 'anullsrc=r=48000:cl=stereo',
-    '-vf', vf, '-map', '0:v', '-map', '1:a', ...enc.video, ...COMMON, ...AUDIO, '-shortest', out]);
+    '-vf', vf, '-map', '0:v', '-map', '1:a', ...video(layout), ...COMMON, ...AUDIO, '-shortest', out]);
   return out;
 }
 
@@ -93,7 +97,7 @@ export async function posterFrames({ image, out, layout = '9x16', frames = 3 }) 
   const dur = (frames / 60).toFixed(4);
   await run(FFMPEG, ['-y', '-hide_banner', '-v', 'error', '-loop', '1', '-framerate', '60', '-t', dur, '-i', image,
     '-f', 'lavfi', '-t', dur, '-i', 'anullsrc=r=48000:cl=stereo',
-    '-vf', `scale=${W}:${H},setsar=1,format=yuv420p`, '-map', '0:v', '-map', '1:a', ...enc.video, ...COMMON, ...AUDIO, '-shortest', out]);
+    '-vf', `scale=${W}:${H},setsar=1,format=yuv420p`, '-map', '0:v', '-map', '1:a', ...video(layout), ...COMMON, ...AUDIO, '-shortest', out]);
   return out;
 }
 

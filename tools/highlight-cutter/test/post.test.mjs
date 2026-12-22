@@ -282,3 +282,21 @@ test('Shorts are capped so a 59 s Short fits in one Buffer upload', async () => 
   const bits = parseFloat(rate) * 1e6 + 192e3; // video cap + AAC audio
   assert.ok(bits * 59 / 8 < 100 * 1024 * 1024, `59 s at ${rate} is over 100 MB`);
 });
+
+test('a caption error fails only that post; queue-full wording stops the run', { timeout: 60000 }, async () => {
+  const { dir, done } = tempData();
+  nightWith(dir, ['first', 'second']);
+  const buf = await fakeBuffer({ fail: (input) => (input.channelId === 'c-tt' && input.text.startsWith('first') ? 'Text exceeds the 2200 character limit' : null) });
+  try {
+    const r = await runPost(dir, [], withServer(buf));
+    assert.equal(r.code, 1);
+    assert.equal(buf.seen.posts.length, 6, 'the second Short still went out: ' + r.out);
+  } finally { buf.close(); done(); }
+  const t = tempData();
+  nightWith(t.dir, ['first', 'second']);
+  const full = await fakeBuffer({ fail: (input) => (input.channelId === 'c-tt' ? 'Your queue is full' : null) });
+  try {
+    const r = await runPost(t.dir, [], withServer(full));
+    assert.equal(full.seen.posts.length, 3, 'stopped after the first Short: ' + r.out);
+  } finally { full.close(); t.done(); }
+});

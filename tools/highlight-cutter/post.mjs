@@ -27,7 +27,7 @@ const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1
 
 async function main() {
   const bad = args.filter((a, i) => !FLAGS.has(a) && !VALUED.has(a) && !VALUED.has(args[i - 1]));
-  if (bad.length || [...VALUED].some((v) => args.includes(v) && !opt(v))) throw new Error(`Bad arguments: ${bad.join(' ') || 'a flag is missing its value'}`);
+  if (bad.length || [...VALUED].some((v) => args.includes(v) && !opt(v))) throw new Error(`Bad arguments: ${bad.join(' ') || 'a flag is missing its value'}. Options: --dry-run --live --drafts --limit <n> --only <service> --slots <hh:mm,...> --file <name.mp4> --sample (see README)`);
   if (args.includes('--sample')) process.env.HC_DATA = process.env.HC_SAMPLE_DATA || join(HERE, '.sample-data');
   const B = await import('./lib/buffer.mjs');
   const { DATA, readJSON } = await import('./lib/util.mjs');
@@ -99,7 +99,8 @@ async function main() {
           rows.push(row(c, { post_id: p.id, status: p.status || 'ok', due_at: p.dueAt || dueAt }));
         } catch (e) {
           rows.push(row(c, { status: `failed: ${e.message}`, due_at: '' }));
-          if (/limit|queue is full|too many/i.test(e.message)) full = `${c.service}: ${e.message}`;
+          // Only queue-full wording stops the run; any other error (a caption too long, say) fails just this post.
+          if (/queue is full|queue limit|(scheduled )?posts? limit|too many (scheduled )?posts/i.test(e.message)) full = `${c.service}: ${e.message}`;
         }
       }
       await B.writeLog(rows);

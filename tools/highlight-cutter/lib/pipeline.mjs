@@ -11,7 +11,7 @@ import { buildMoments, pickForBudget, pickShorts, teamNames } from './moments.mj
 import { cutSegment, stillCard, concat, duration, cleanup, thumbnail, posterFrames, POSTER_SEC } from './render.mjs';
 import { prepareCaptions } from './captions.mjs';
 // Shared with postcopy.mjs, which finds a Short's moment again from its file name.
-import { slug, shortName } from './postcopy.mjs';
+import { slug, shortName, gameNo } from './postcopy.mjs';
 
 // --- scanning ---------------------------------------------------------------
 
@@ -166,7 +166,7 @@ export async function planLong(project) {
   if (project.cards?.intro) parts.push({ card: project.cards.intro, dur: CARD.intro });
   for (const [gi, game] of project.games.entries()) {
     const plan = await planGame(game);
-    if (!plan) throw new Error(`Game ${gi + 1} isn't synced to a video yet`);
+    if (!plan) throw new Error(`Game ${gameNo(project, gi)} isn't synced to a video yet`);
     const cards = project.cards?.games?.[gi] || {};
     const before = cards.before || project.cards?.auto?.[`game${gi + 1}`];
     // The page draws the auto title card just before rendering; count it now so the length estimate is right.
@@ -175,7 +175,7 @@ export async function planLong(project) {
     // In VOD order, so the draft comes first and custom moments slot in between the auto ones.
     const vodAt = (m) => byId.get(m.id).segs[0]?.[0] ?? Infinity;
     for (const m of game.moments.filter((x) => x.long).sort((a, b) => vodAt(a) - vodAt(b))) {
-      for (const [a, b] of byId.get(m.id).segs) parts.push({ src: game.source, start: a, end: b, label: m.label, game: gi + 1 });
+      for (const [a, b] of byId.get(m.id).segs) parts.push({ src: game.source, start: a, end: b, label: m.label, game: gameNo(project, gi) });
     }
     if (cards.after) parts.push({ card: cards.after, dur: CARD.after });
   }

@@ -69,6 +69,10 @@ export function clipCopy(clip) {
   return { title, caption };
 }
 
+// The game's number in its series, for people to read: a queue item or sample that
+// starts part-way through a series sets firstGame (game 2 of a Bo3 → firstGame 2).
+export const gameNo = (project, gi) => (Number(project?.settings?.firstGame) || 1) + gi;
+
 export function shortCopy(project, { gi, game, m }) {
   const teams = [game.radiant, game.dire].filter(Boolean);
   const vs = teams.length === 2 ? `${teams[0]} vs ${teams[1]}` : teams[0] || '';
@@ -80,7 +84,7 @@ export function shortCopy(project, { gi, game, m }) {
   if (title.length > TITLE_MAX) title = `${[what, vs].filter(Boolean).join(' | ')} #Shorts`;
   if (title.length > TITLE_MAX) title = `${what.slice(0, TITLE_MAX - vs.length - 14).trim()}… | ${vs} #Shorts`;
   const caption = [
-    `${what} in game ${gi + 1}${vs ? ` of ${vs}` : ''}${division ? ` (${division})` : ''}.`,
+    `${what} in game ${gameNo(project, gi)}${vs ? ` of ${vs}` : ''}${division ? ` (${division})` : ''}.`,
     'SecretLeague: the UK community Dota 2 league. Full series highlights on our YouTube.',
   ].join('\n');
   return { title, caption };

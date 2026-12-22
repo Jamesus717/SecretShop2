@@ -439,3 +439,16 @@ test('a VOD that can\'t be fetched (no yt-dlp, or no room) puts the series off, 
     done();
   }
 });
+
+test('firstGame numbers the games for people: a VOD from game 2 says game 2', async () => {
+  const { gameNo, shortCopy } = await import('../lib/postcopy.mjs');
+  assert.equal(gameNo({}, 0), 1);
+  assert.equal(gameNo({ settings: { firstGame: 2 } }, 0), 2);
+  assert.equal(gameNo({ settings: { firstGame: 2 } }, 1), 3);
+  const game = { radiant: 'FarmVille', dire: 'CATWICE' };
+  const m = { label: 'Rampage · Juggernaut' };
+  assert.match(shortCopy({ settings: { firstGame: 2 } }, { gi: 0, game, m }).caption, /in game 2 of FarmVille vs CATWICE/);
+  assert.match(shortCopy({}, { gi: 0, game, m }).caption, /in game 1 of/);
+  const sample = JSON.parse(readFileSync(join(CUTTER, 'sample.json'), 'utf8'));
+  assert.equal(sample.firstGame, 2);
+});

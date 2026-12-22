@@ -68,7 +68,7 @@ export async function prepareSample({ dryRun = false, log = () => {} } = {}) {
     const { size } = await cutSample(src, vod, s.section);
     log(`Sample VOD: ${(size / 1e9).toFixed(2)} GB`);
   }
-  const item = { title: s.title, matchIds: s.matchIds.map(String), bestOf: s.bestOf || 3, vod, ...(s.division ? { division: s.division } : {}) };
+  const item = { title: s.title, matchIds: s.matchIds.map(String), bestOf: s.bestOf || 3, vod, ...(s.division ? { division: s.division } : {}), ...(s.firstGame ? { firstGame: s.firstGame } : {}) };
   const night = join(CACHE, '..', 'night');
   await writeJSON(join(night, 'queue.json'), { series: [item] });
   if (!dryRun) {

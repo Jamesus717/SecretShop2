@@ -21,7 +21,7 @@ import { download } from './download.mjs';
 import { overlaysFor, clipOverlay } from './overlay.mjs';
 import { scheduleSeries, ukDate } from './schedule.mjs';
 import { approvedClips, fetchClip } from './inbox.mjs';
-import { findMoment, shortCopy, shortName, clipCopy, slug } from './postcopy.mjs';
+import { findMoment, shortCopy, shortName, clipCopy, slug, gameNo } from './postcopy.mjs';
 
 const NIGHT = join(DATA, 'night');
 const STATE = join(NIGHT, 'state.json');
@@ -79,13 +79,16 @@ async function projectFor(item) {
   const want = item.matchIds.join('+');
   for (const f of await readdir(PROJECTS)) if (f.endsWith('.json')) {
     const p = await readJSON(join(PROJECTS, f), null);
-    if (p?.games?.map((g) => g.matchId).join('+') === want) return p;
+    if (p?.games?.map((g) => g.matchId).join('+') === want) {
+      if (item.firstGame) (p.settings ??= {}).firstGame = item.firstGame;
+      return p;
+    }
   }
   const id = `${slug(item.title).slice(0, 50)}-${Date.now().toString(36)}`;
   return {
     id, title: item.title, cards: { games: [], auto: {} },
     games: item.matchIds.map((matchId) => ({ matchId, source: '' })),
-    settings: { targetSec: 1800, bestOf: item.bestOf || 3, shortFrame: 'zoom', shortMax: 59, ...(item.division ? { division: item.division } : {}) },
+    settings: { targetSec: 1800, bestOf: item.bestOf || 3, shortFrame: 'zoom', shortMax: 59, ...(item.division ? { division: item.division } : {}), ...(item.firstGame ? { firstGame: item.firstGame } : {}) },
     createdAt: new Date().toISOString(),
   };
 }
@@ -100,7 +103,7 @@ async function shortEntry(p, file) {
   return {
     file, thumb: file.replace(/\.mp4$/, '.jpg'), seconds: +info.duration.toFixed(1), size: st.size,
     ok: info.width === 1080 && info.height === 1920 && info.duration > 2,
-    ...(hit ? { moment: hit.m.label, game: hit.gi + 1, ...shortCopy(p, hit) } : {}),
+    ...(hit ? { moment: hit.m.label, game: gameNo(p, hit.gi), ...shortCopy(p, hit) } : {}),
     status: 'awaiting approval',
   };
 }
@@ -149,7 +152,7 @@ export async function runSeries(item, ctx) {
   for (const [gi, g] of p.games.entries()) {
     await loadGame(g, gameBudget(p));
     if ((await locate(g))?.detected) keys.push(...g.moments.filter((m) => m.short).map((m) => `g${gi + 1}-${m.id}`));
-    else { whole = false; out.problems.push(`Game ${gi + 1} (${g.matchId}) didn't sync to the video, so it has no Shorts`); }
+    else { whole = false; out.problems.push(`Game ${gameNo(p, gi)} (${g.matchId}) didn't sync to the video, so it has no Shorts`); }
   }
   if (captions && p.settings.captions === undefined) p.settings.captions = true;
   const missing = await overlaysFor(p, { only: keys });
@@ -176,14 +179,14 @@ export async function runSeries(item, ctx) {
 // What a dry run would render for a series, from match data already in the cache
 // (a dry run can't fetch any). Nothing is saved: the project is a throwaway copy.
 export async function planShorts(item) {
-  const p = { title: item.title, settings: { bestOf: item.bestOf || 3, ...(item.division ? { division: item.division } : {}) }, games: item.matchIds.map((matchId) => ({ matchId, source: '' })) };
+  const p = { title: item.title, settings: { bestOf: item.bestOf || 3, ...(item.division ? { division: item.division } : {}), ...(item.firstGame ? { firstGame: item.firstGame } : {}) }, games: item.matchIds.map((matchId) => ({ matchId, source: '' })) };
   const out = [];
   for (const [gi, g] of p.games.entries()) {
     try { await loadGame(g, gameBudget(p)); }
-    catch (e) { throw new Error(`No match data for game ${gi + 1} (${g.matchId}) in the cache: ${reasonOf(e)}`); }
+    catch (e) { throw new Error(`No match data for game ${gameNo(p, gi)} (${g.matchId}) in the cache: ${reasonOf(e)}`); }
   }
   for (const [gi, game] of p.games.entries()) {
-    for (const m of game.moments.filter((x) => x.short)) out.push({ game: gi + 1, moment: m.label, file: `${shortName(p, gi, m)}.mp4`, ...shortCopy(p, { gi, game, m }) });
+    for (const m of game.moments.filter((x) => x.short)) out.push({ game: gameNo(p, gi), moment: m.label, file: `${shortName(p, gi, m)}.mp4`, ...shortCopy(p, { gi, game, m }) });
   }
   return out;
 }

@@ -60,6 +60,17 @@ async function fontFile(name, fallback) {
   return (await stat(own).catch(() => null)) ? own : `C:\\Windows\\Fonts\\${fallback}`;
 }
 const fontArg = (p) => p.replace(/\\/g, '/').replace(/:/g, '\\:');
+// The real width of a line of text in pixels: drawn white on black, measured by ffmpeg's bbox.
+// Falls back to an estimate if ffmpeg can't say.
+export async function textWidth(text, font, size, work) {
+  await mkdir(work, { recursive: true });
+  await writeFile(join(work, 'measure.txt'), text);
+  const r = await run(FFMPEG, ['-hide_banner', '-f', 'lavfi', '-i', 'color=c=black:s=2400x400:d=0.04', '-vf',
+    `drawtext=textfile=measure.txt:expansion=none:fontfile='${fontArg(font)}':fontsize=${size}:fontcolor=white:x=40:y=40,bbox=min_val=16`,
+    '-frames:v', '1', '-f', 'null', '-'], { quiet: true, cwd: work }).catch(() => null);
+  const m = r?.err.match(/x1:(\d+) x2:(\d+)/);
+  return m ? +m[2] - +m[1] + 1 : [...text].length * size * ACTUAL_W;
+}
 const fit = (text, size, max, w) => Math.max(14, Math.min(size, Math.floor(max / (Math.max(1, [...text].length) * w))));
 
 // Builds one PNG from a list of drawing steps on a transparent 1080×1920 canvas.
@@ -102,16 +113,20 @@ export async function drawShortOverlay({ banner: b, values, crests = [null, null
     box(0, 1920 - band, 1080, 4, GOLD), box(0, 1920 - band + 4, 1080, band - 4, SCRIM, 0.78),
   ];
   const images = b.leagueLogo === false ? [] : [{ file: LOGO, size: Math.round(ls), x: 540, y: y0 + ls / 2 }];
-  const line = (text, y, size, color, w, font = bold) => { if (text) steps.push({ text, y, size: fit(text, size, 980, w), color, font }); };
+  const line = (text, y, size, color, w, font = bold, max = 980) => { if (text) steps.push({ text, y, size: fit(text, size, max, w), color, font }); };
   const topY = y0 + ls + band * 0.12, titleY = y0 + ls + band * (top ? 0.3 : 0.2);
-  line(top, topY, Math.min(52, band * 0.12), CREAM, MIXED_W);
-  line(title, titleY, Math.min(70, band * 0.15), GOLD, CAPS_W);
   const spot = b.crests || 'off';
+  const crestSize = Math.round(Math.min(100, band * 0.2)), GAP = 24;
+  // Crests beside the teams line: leave room for both, then place them from the line's real width.
+  const besideTop = spot === 'line' && top && crests.some(Boolean);
+  line(top, topY, Math.min(52, band * 0.12), CREAM, MIXED_W, bold, besideTop ? 1040 - 2 * (crestSize + GAP) : 980);
+  line(title, titleY, Math.min(70, band * 0.15), GOLD, CAPS_W);
   if (spot !== 'off') {
-    const size = Math.round(Math.min(100, band * 0.2));
+    const size = crestSize;
     const y = { header: y0 + ls / 2, line: topY, footer: 1920 - band * 0.62 }[spot] ?? topY;
-    const w = (spot === 'line' ? Math.min(800, [...top].length * Math.min(52, band * 0.12) * ACTUAL_W) : 400) / 2 + size * 0.75;
-    crests.forEach((file, i) => { if (file) images.push({ file, size, x: i ? Math.min(1020, 540 + w) : Math.max(60, 540 - w), y }); });
+    const topStep = steps.find((x) => x.text === top);
+    const w = spot === 'line' && topStep ? (await textWidth(top, bold, topStep.size, join(work, 'measure'))) / 2 + GAP + size / 2 : 200 + size * 0.75;
+    crests.forEach((file, i) => { if (file) images.push({ file, size, x: i ? Math.min(1080 - size / 2, 540 + w) : Math.max(size / 2, 540 - w), y }); });
   }
   const div = b.divisionBadge && DIVISIONS[v.division];
   if (div) {
